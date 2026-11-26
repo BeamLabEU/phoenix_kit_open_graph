@@ -1,5 +1,6 @@
 // PhoenixKitOG editor hook — keyboard shortcuts at the page level
-// (PhoenixKitOGEditor). Pointer gestures on the stage belong to
+// (PhoenixKitOGEditor), and the colour fields' picker/text mirror
+// (`data-pkog-mirror`, a delegated listener). Pointer gestures on the stage belong to
 // open_fresco's own OpenFrescoEditor hook. Shipped via
 // `PhoenixKitOG.js_sources/0` so core's :phoenix_kit_js_sources compiler
 // folds it into the host's single LiveSocket at construction — the ONLY
@@ -44,8 +45,29 @@
     return null;
   }
 
+  // The colour fields of the property panel: a colour picker and a text
+  // field side by side, each showing what the other was just given
+  // (`data-pkog-mirror="next"` on the picker, `"previous"` on the text
+  // field). An inline `oninput` did this; a Content-Security-Policy without
+  // 'unsafe-inline' blocks inline handlers and no nonce covers an attribute.
+  // Returns the element written to, or null.
+  function mirrorInput(el) {
+    if (!el || typeof el.getAttribute !== "function") return null;
+    const side = el.getAttribute("data-pkog-mirror");
+    const other =
+      side === "next"
+        ? el.nextElementSibling
+        : side === "previous"
+          ? el.previousElementSibling
+          : null;
+    if (!other) return null;
+    other.value = el.value;
+    return other;
+  }
+
   if (typeof module === "object" && module.exports) {
     module.exports.editorKeyAction = editorKeyAction;
+    module.exports.mirrorInput = mirrorInput;
   }
 
   // Register once even if the bundle is somehow evaluated twice. No window
@@ -55,6 +77,11 @@
   window.__pkOgEditorRegistered = true;
 
   const Hooks = (window.PhoenixKitOGHooks = window.PhoenixKitOGHooks || {});
+
+  // Delegated, not a hook: the fields are re-rendered with the selection.
+  // Capture phase on the document, so the pair agrees before LiveView's own
+  // `input` listener on `window` reads the form for phx-change.
+  document.addEventListener("input", (evt) => mirrorInput(evt.target), true);
 
   function isFormControl(t) {
     return !!(

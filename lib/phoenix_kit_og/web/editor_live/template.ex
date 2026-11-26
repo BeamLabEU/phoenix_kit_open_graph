@@ -1233,7 +1233,7 @@ defmodule PhoenixKitOG.Web.EditorLive.Template do
           type="color"
           name="value"
           value={normalize_color(@value)}
-          oninput="this.nextElementSibling.value = this.value"
+          data-pkog-mirror="next"
           phx-debounce="200"
           class="w-10 h-8 rounded border border-base-300"
         />
@@ -1241,7 +1241,7 @@ defmodule PhoenixKitOG.Web.EditorLive.Template do
           type="text"
           name="value"
           value={@value}
-          oninput="this.previousElementSibling.value = this.value"
+          data-pkog-mirror="previous"
           phx-debounce="300"
           class="input input-sm flex-1 font-mono text-xs"
         />
@@ -1266,7 +1266,7 @@ defmodule PhoenixKitOG.Web.EditorLive.Template do
           type="color"
           name="value"
           value={normalize_color(@value)}
-          oninput="this.nextElementSibling.value = this.value"
+          data-pkog-mirror="next"
           phx-debounce="200"
           class="w-10 h-8 rounded border border-base-300"
         />
@@ -1274,7 +1274,7 @@ defmodule PhoenixKitOG.Web.EditorLive.Template do
           type="text"
           name="value"
           value={@value}
-          oninput="this.previousElementSibling.value = this.value"
+          data-pkog-mirror="previous"
           phx-debounce="300"
           class="input input-sm flex-1 font-mono text-xs"
         />

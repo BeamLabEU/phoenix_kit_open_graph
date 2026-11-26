@@ -144,6 +144,16 @@ Repo-local aliases:
   LiveComponent applies them via `OpenFresco.Editor.Ops`). Never register a
   hook from an inline `<script>` — morphdom does not execute inserted script
   tags, so the hook vanishes on LiveView navigation.
+- Content-Security-Policy: the pages must work under a host nonce policy
+  (`script-src 'self' 'nonce-…'`). No inline event handler (`oninput=`,
+  `onclick=`) and no `javascript:` URL: name the behaviour with a
+  `data-pkog-*` attribute handled by a delegated listener in
+  `phoenix_kit_og.js` (`data-pkog-mirror="next|previous"`: the colour picker
+  and its text field), or use a hook or a `phx-` binding. An inline
+  `<script>`/`<style>` (none today) takes `PhoenixKitWeb.CSP.nonce/1`,
+  feature-detected: older cores have no such module. Lint:
+  `test/phoenix_kit_og/web/csp_inline_tags_test.exs`; behaviour:
+  `test/js/color_mirror.test.cjs`.
 - Forms: every `<form phx-change=…>` also carries `phx-submit` (the same
   event, so Enter commits the field). Without it Enter in a text input
   submits the form natively — a browser GET that remounts the LiveView and
