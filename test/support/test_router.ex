@@ -2,8 +2,9 @@ defmodule PhoenixKitOG.Test.Router do
   @moduledoc """
   Minimal Router for the LiveView test suite. Routes match the URLs the OG
   admin LiveViews are mounted at in production (`/admin/open-graph`,
-  `.../assignments`, `.../new` and `.../:uuid/edit`, with the default "en" locale
-  prefix) so `live/2` calls work with a production-ish URL shape.
+  `.../assignments`, `.../new` and `.../:uuid/edit` — core 3.x returns the
+  admin paths without a locale prefix) so `live/2` calls work with a
+  production-ish URL shape.
   """
 
   use Phoenix.Router

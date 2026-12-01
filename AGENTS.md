@@ -472,7 +472,7 @@ UUIDv7 PKs; `use PhoenixKit.SchemaPrefix` on both schemas.
   `PhoenixKitOG.LiveCase` (`:integration`, `@endpoint Test.Endpoint`,
   `fake_scope/1` — a real `%Scope{}` with a real `%User{}`, roles as a list,
   permissions as a MapSet — and `put_test_scope/2`), `Test.Endpoint` /
-  `Test.Router` (routes at `/en/admin/open-graph`, `…/assignments`,
+  `Test.Router` (routes at `/admin/open-graph`, `…/assignments`,
   `…/:uuid/edit`) / `Test.Layouts` / `Test.Hooks` (`on_mount :assign_scope`
   mirrors the session scope onto `:phoenix_kit_current_scope` +
   `:phoenix_kit_current_user`, seeds `:current_locale` and `:url_path`). The
