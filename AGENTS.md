@@ -26,7 +26,7 @@ What stays this module's: slot wiring + assignment hierarchy, media-UUID →
 PNG caching + the `/og-image/:key` route, activity logging, i18n. Layout, text
 measurement, anchors, gradients and rasterizing are `open_fresco`'s.
 
-- **Depends on:** `phoenix_kit` `>= 3.5.0 and < 4.0.0` (Hex); `open_fresco` `~> 0.2`;
+- **Depends on:** `phoenix_kit` `>= 3.10.0 and < 4.0.0` (Hex); `open_fresco` `~> 0.2`;
   `unicode_string` `~> 1.0` (UAX #14 line breaking for CJK/Thai — this module
   is multilingual, estimates are not enough); `resvg` `~> 0.5` **optional**
   (hosts opt in with `{:resvg, "~> 0.5"}`; never make it required, its
@@ -64,10 +64,10 @@ measurement, anchors, gradients and rasterizing are `open_fresco`'s.
 - **No auth on `/og-image/:key`** — deliberate: crawlers carry no session.
   Consumers therefore only generate OG images for public resources
   (projects does so for public boards only, never capability portals).
-- **No migrations of its own beyond adoption** — core's `V154` still creates
-  both tables inline; this module owns their FUTURE shape via
-  `PhoenixKitOG.Migrations` (`migration_module/0`), whose V1 changes
-  nothing observable — see "Database & migrations" below.
+- **No migrations in core** — core 3.x creates neither table; this
+  module's own chain (`PhoenixKitOG.Migrations`, `migration_module/0`)
+  builds them on a fresh host and adopts, unchanged, the ones core 2.x's
+  `V154` built — see "Database & migrations" below.
 
 ## Commands
 
@@ -150,8 +150,8 @@ Repo-local aliases:
   `data-pkog-*` attribute handled by a delegated listener in
   `phoenix_kit_og.js` (`data-pkog-mirror="next|previous"`: the colour picker
   and its text field), or use a hook or a `phx-` binding. An inline
-  `<script>`/`<style>` (none today) takes `PhoenixKitWeb.CSP.nonce/1`,
-  feature-detected: older cores have no such module. Lint:
+  `<script>`/`<style>` (none today) takes the host's nonce through core's
+  `PhoenixKitWeb.CSP` (`nonce/1`, `attr/2`). Lint:
   `test/phoenix_kit_og/web/csp_inline_tags_test.exs`; behaviour:
   `test/js/color_mirror.test.cjs`.
 - Forms: every `<form phx-change=…>` also carries `phx-submit` (the same
@@ -196,7 +196,7 @@ Repo-local aliases:
   consumers. One activity row per save.
 - Every OG card is 1200×630; the editor snaps a stray-sized scene back on
   mount. Renders clamp at 4000px per side (`@max_dimension`).
-- The core pin keeps the compound `>= 3.5.0 and < 4.0.0` form
+- The core pin keeps the compound `>= 3.10.0 and < 4.0.0` form
   (`test/core_pin_conformance_test.exs` enforces it): a three-segment pin
   excludes later core minors and breaks `mix deps.get` for every host, and
   nothing in this repo would notice.
@@ -421,37 +421,35 @@ never crashes on a malformed row.
 
 ## Database & migrations
 
-Tables `phoenix_kit_og_templates` and `phoenix_kit_og_assignments` still ship
-in core's chain (core V154, shipped in core 1.7.206, above the V135
-baseline) — core keeps creating both on every install. This module owns
-their FUTURE shape via `PhoenixKitOG.Migrations` (`migration_module/0`),
+Tables `phoenix_kit_og_templates` and `phoenix_kit_og_assignments` come from
+this module's chain, `PhoenixKitOG.Migrations` (`migration_module/0`),
 discovered the same way `mix phoenix_kit.update` finds any module-owned
-chain. `current_version/0` is `1`, and V1 is pure adoption: it recreates
-core's exact V154 shape under guarded, idempotent DDL (`CREATE TABLE IF NOT
-EXISTS`, semantic PK/UNIQUE/FK/index guards keyed by Postgres catalog
-shape rather than object name — see the module's own moduledoc for why a
-name-based guard is unsafe here) and stamps a `pkog_schema:1` marker
-comment on `phoenix_kit_og_templates`. Nothing about either table's
-observable shape changes on a fresh host or an already-V154+ one.
+chain. Core created both in `V154` (core 1.7.206 through 2.x); core 3.0
+removed that DDL (core's `ModuleOwnedTables` lists them under
+`:phoenix_kit_og`), so on a fresh 3.x host this chain is the only creator.
+`current_version/0` is `1`: V1 builds core's exact V154 shape under guarded,
+idempotent DDL (`CREATE TABLE IF NOT EXISTS`, semantic PK/UNIQUE/FK/index
+guards keyed by Postgres catalog shape rather than object name — see the
+module's own moduledoc for why a name-based guard is unsafe here) and
+stamps a `pkog_schema:1` marker comment on `phoenix_kit_og_templates`. On a
+host that came up through core 2.x it adopts the existing tables and
+changes nothing observable.
 
-Phase story (see `PhoenixKitOG.Migrations`'s moduledoc for the full
-version): **Phase 0** (this V1) adopts and changes nothing, so core's
-`ExpectedSchema` manifest stays accurate and no core release is required.
-**Phase 1** — the first version that actually changes either table's shape
-needs a matching core `ExpectedSchema` `@excluded_exact` entry plus a floor
-bump, or `mix phoenix_kit.repair` silently reverts it. **Phase 2** — once
-core cuts its next baseline squash without these two tables, a fresh
-install gets them from this chain's V1 instead.
+Repair/doctor check the tables against this module's manifest
+(`expected_schema/0` → `PhoenixKitOG.ExpectedSchema`, generated by core's
+`dev_docs/squash/generate_module_manifest.exs`, never hand-edited); core's
+own manifest leaves them out.
 
 This chain never drops either table, for any rollback target including
 `0` — `down/1` only ever touches the marker comment. See README.md
 "Removing this module" for the manual, operator-run uninstall path.
 
-A schema change beyond what V1 already adopts is a new chain version here
-first (plus core's `ExpectedSchema` once the version graduates past
-adoption), not a core migration. Assignment uniqueness is a partial index
-pair because Postgres treats NULL as distinct: one row per `(module_key,
-scope_type)` where `scope_uuid IS NULL`, one per full triple otherwise.
+A schema change is a new chain version here plus a regenerated
+`PhoenixKitOG.ExpectedSchema` (`test/integration/expected_schema_test.exs`
+fails until it matches); nothing in core changes. Assignment uniqueness is
+a partial index pair because Postgres treats NULL as distinct: one row per
+`(module_key, scope_type)` where `scope_uuid IS NULL`, one per full triple
+otherwise.
 UUIDv7 PKs; `use PhoenixKit.SchemaPrefix` on both schemas.
 
 ## Testing
@@ -459,12 +457,14 @@ UUIDv7 PKs; `use PhoenixKit.SchemaPrefix` on both schemas.
 - Test DB `phoenix_kit_og_test` (+ `MIX_TEST_PARTITION`). `config/test.exs`
   honours `PGUSER` / `PGPASSWORD` / `PGHOST` (defaults `postgres` /
   `postgres` / `localhost`).
-- `test_helper.exs`: checks the DB exists via `psql -lqt`, starts
-  `PhoenixKitOG.Test.Repo`, installs `uuid-ossp` + a `uuid_generate_v7()`
-  function, runs `PhoenixKit.Migration.ensure_current/2`, then checks
-  `phoenix_kit_og_templates` exists. Without a DB or without the tables it
-  excludes `:integration` with a hint. It also starts `PhoenixKit.PubSub.Manager`,
-  `PhoenixKit.ModuleRegistry`, and (DB + tables only) `PhoenixKitOG.Test.Endpoint`;
+- `test_helper.exs`: one classified connection attempt with the repo's own
+  credentials (core's `PhoenixKit.TestSupport.PostgresPreflight`), then
+  starts `PhoenixKitOG.Test.Repo`, installs `uuid-ossp` + a
+  `uuid_generate_v7()` function, runs `PhoenixKit.Migration.ensure_current/2`
+  and then this module's own chain (`PhoenixKitOG.Migrations.up_statements/1`).
+  Without a reachable DB it excludes `:integration` with the preflight's
+  reason. It also starts `PhoenixKit.PubSub.Manager`,
+  `PhoenixKit.ModuleRegistry`, and (DB only) `PhoenixKitOG.Test.Endpoint`;
   sets the url prefix to `/`; installs a logger filter that drops "Failed to
   query setting" OwnershipError noise from background settings reads (core
   returns the default; log spam, not a failure).

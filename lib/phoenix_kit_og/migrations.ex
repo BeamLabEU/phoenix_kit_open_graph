@@ -17,21 +17,21 @@ defmodule PhoenixKitOG.Migrations do
 
   ## Ownership situation — read before touching
 
-  Both tables are core's baseline today, created inline by core migration
-  `V154` (shipped in core `1.7.206`, per core's `CHANGELOG.md`). Core's
-  `ExpectedSchema` manifest carries every column of both tables, and no
-  later core migration (checked through the newest entries, well past
-  `V190`) ever touches either one again — `V154`'s shape is still exactly
-  what a fresh install gets today. This module never shipped a migration
-  file of its own before this one (`git log --all -- '*migration*'` in this
-  repo confirms it), so there is no module-side predecessor whose shape
-  could have been squashed incorrectly.
+  This chain is the only thing that creates either table. Core created both
+  inline in migration `V154` (shipped in core `1.7.206`) through every 1.7.x
+  and 2.x release; core 3.0 removed that DDL (core's
+  `PhoenixKit.Migrations.ModuleOwnedTables` lists both tables under
+  `:phoenix_kit_og`, and no core version touches them any more), dropped
+  them from core's own `ExpectedSchema` manifest, and checks them against
+  this module's manifest instead (`lib/phoenix_kit_og/expected_schema.ex`, through
+  `expected_schema/0`). This package's core floor (3.10.0) is past that
+  point. A host that came up through core 2.x still has the tables `V154`
+  built; a fresh 3.x host gets them from this chain's V1.
 
   V1 guarantees two things. It builds exactly the shape core's `V154`
-  builds — column for column, index for index, constraint for constraint,
-  the same shape core's `ExpectedSchema.objects/1` manifest describes — so
-  a database created by this chain alone is indistinguishable from one
-  created by core. And it is idempotent: running it against tables that
+  built — column for column, index for index, constraint for constraint —
+  so a database created by this chain alone is indistinguishable from one
+  created by core 2.x. And it is idempotent: running it against tables that
   already have that shape, under any naming history, changes nothing.
   `up_statements/2` is therefore `CREATE TABLE IF
   NOT EXISTS` (full final shape) + a safety-net `ADD COLUMN IF NOT EXISTS`
@@ -104,41 +104,27 @@ defmodule PhoenixKitOG.Migrations do
   workspace has this yet (`grep -rl indisvalid` across the `phoenix_kit_*`
   siblings returns nothing) — this is new.
 
-  ### Phase 0 — this V1 adopts, and changes NOTHING
+  ### V1 — builds on a fresh host, adopts on an old one, changes NOTHING
 
-  `CREATE TABLE IF NOT EXISTS` shape-identical to core's `V154` baseline,
-  under core's exact object names, then a **namespaced** marker stamp on
-  the anchor table (`pkog_schema:1` — an adopted table may already carry a
+  `CREATE TABLE IF NOT EXISTS` shape-identical to core's `V154`, under
+  core's exact object names, then a **namespaced** marker stamp on the
+  anchor table (`pkog_schema:1` — an adopted table may already carry a
   foreign comment, so the reader must treat prose as version 0, never crash
-  on it, never assume it means V1). Because the shape is unchanged, core's
-  `ExpectedSchema` manifest stays accurate for every column of both tables:
-  **no core release is required and there is no release-ordering hazard.**
-  This package releases alone.
-
-  ### Phase 1 — the first real shape change (V2+) is when core must move too
-
-  Before shipping a version that changes either table's shape:
-
-    1. add the objects that version alters to core's manifest generator's
-       `@excluded_exact` (`dev_docs/squash/generate_baseline.exs`) and
-       regenerate `ExpectedSchema`;
-    2. raise this package's `:phoenix_kit` floor to the release that ships
-       that regenerated manifest.
-
-  Skipping step 1 means `mix phoenix_kit.repair` restores the old shape
-  after every run, silently undoing the new version.
-
-  ### Phase 2 — creation leaves core's baseline at the next squash cycle
-
-  When core cuts its next baseline, module-owned tables are simply not
-  included: fresh installs from then on get both `phoenix_kit_og_*` tables
-  from THIS chain's V1 — which is why V1's `up/1` ensures the
+  on it, never assume it means V1). On a fresh core 3.x host nothing else
+  creates the tables, which is why V1's `up/1` ensures the
   `uuid_generate_v7()` function (and its `pgcrypto` extension) exist rather
-  than assuming core's chain already provided them, and why the `CREATE
-  TABLE` statements here are already the full, correct definitions on their
-  own, not merely shape-matching no-ops for already-existing tables.
-  Existing installs are untouched — a baseline squash only affects fresh
-  installs and below-floor bridging.
+  than assuming core's chain provided them, and why the `CREATE TABLE`
+  statements here are the full, correct definitions on their own, not
+  shape-matching no-ops for tables that already exist.
+
+  ### The first real shape change (V2+)
+
+  Core no longer checks either table against a manifest of its own, so a
+  shape change needs nothing from core: add the version here, then
+  regenerate `lib/phoenix_kit_og/expected_schema.ex` (its header has the command).
+  Skipping the regeneration means `mix phoenix_kit.repair` and
+  `mix phoenix_kit.doctor` check the tables against the old shape;
+  `test/integration/expected_schema_test.exs` fails until it is done.
 
   ## What must NEVER happen
 
@@ -159,7 +145,7 @@ defmodule PhoenixKitOG.Migrations do
   this chain points OUT of it), so it is the one table whose independent
   loss would strand the other table's foreign key. A marker-less table, or
   one carrying a foreign (non-`pkog_schema:`) comment, reads as version 0 —
-  the core-baseline shape before this chain existed.
+  the shape core's `V154` left before this chain existed.
   """
 
   use Ecto.Migration
@@ -185,8 +171,8 @@ defmodule PhoenixKitOG.Migrations do
   def current_version, do: @current_version
 
   @doc """
-  The version a bare, freshly-created set of tables is at (Phase 2 — a
-  future install whose core baseline no longer creates these tables).
+  The version a bare, freshly-created set of tables is at (a core 3.x
+  host, where nothing but this chain creates them).
   """
   @spec initial_version() :: pos_integer()
   def initial_version, do: @initial_version
@@ -212,7 +198,8 @@ defmodule PhoenixKitOG.Migrations do
     opts = with_defaults(opts, @current_version)
 
     if migrated_version(opts) < opts.version do
-      # Don't assume core's chain ran first (Phase 2): `uuid_generate_v7()`
+      # Don't assume core's chain provided it (core 3.x creates neither
+      # table): `uuid_generate_v7()`
       # is built on pgcrypto's `gen_random_bytes`, and
       # `ensure_uuid_v7_function/1` does not install extensions — without
       # this call the function is created and then fails on the first
@@ -506,8 +493,8 @@ defmodule PhoenixKitOG.Migrations do
   # different `ON DELETE` behavior than the `on_delete` argument below would
   # create, this guard leaves it exactly as it is rather than trying to
   # converge the two. A real disagreement there would be a legitimate V2+
-  # shape change (with its own manifest/floor implications, see the
-  # moduledoc's Phase 1), never something V1's silent adoption should paper
+  # shape change (with a regenerated manifest, see the moduledoc's "The
+  # first real shape change"), never something V1's silent adoption should paper
   # over by dropping and re-adding someone's live constraint.
   defp fk_guard(qualified, constraint_name, column, references, on_delete) do
     """

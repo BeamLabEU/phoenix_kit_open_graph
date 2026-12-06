@@ -1,8 +1,7 @@
 defmodule PhoenixKitOG.Web.TemplatesLive do
   @moduledoc """
-  Admin landing page for the OG module — lists templates and the
-  create/delete actions. The visual editor is Phase 2; this page only
-  carries minimal CRUD scaffolding so the module is interactive end-to-end.
+  Admin landing page for the OG module — lists templates with their
+  create/delete actions. Editing happens in `PhoenixKitOG.Web.EditorLive`.
   """
 
   use PhoenixKitWeb, :live_view

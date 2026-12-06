@@ -7,8 +7,7 @@ defmodule PhoenixKitOG.Web.CSPInlineTagsTest do
       or in the module's JS: no nonce can be put on an attribute. The markup names what it wants
       with a `data-pkog-*` attribute and `priv/static/assets/phoenix_kit_og.js` does it;
     * no inline `<script>` or `<style>`: the module renders none, and a new one needs the host's
-      nonce (`PhoenixKitWeb.CSP.nonce/1`, feature-detected, as core releases before the nonce
-      support have no such module).
+      nonce through core's `PhoenixKitWeb.CSP` (`nonce/1`, `attr/2`).
 
   Modelled on core's `test/phoenix_kit_web/csp_inline_tags_test.exs`. `open_fresco`'s bundle
   (the second `js_sources/0` entry) is a dependency's file and is not scanned here.

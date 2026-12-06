@@ -157,14 +157,14 @@ defmodule PhoenixKitOG do
   @impl PhoenixKit.Module
   def route_module, do: PhoenixKitOG.Routes
 
-  # Core still creates both tables inline (V154); this chain owns their
-  # FUTURE shape. See `PhoenixKitOG.Migrations` for the adoption story.
+  # This chain builds both tables (core 3.x creates neither) and adopts the
+  # ones core 2.x's V154 built. See `PhoenixKitOG.Migrations`.
   @impl PhoenixKit.Module
   def migration_module, do: PhoenixKitOG.Migrations
 
   @doc """
   The manifest of this module's tables, for `mix phoenix_kit.repair` and
-  `mix phoenix_kit.doctor`; see `PhoenixKitOG.ExpectedSchema`.
+  `mix phoenix_kit.doctor`; see `lib/phoenix_kit_og/expected_schema.ex`.
   """
   @impl PhoenixKit.Module
   def expected_schema, do: PhoenixKitOG.ExpectedSchema

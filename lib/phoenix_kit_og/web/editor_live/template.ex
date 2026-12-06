@@ -1346,8 +1346,17 @@ defmodule PhoenixKitOG.Web.EditorLive.Template do
   defp round_num(n) when is_float(n), do: round(n)
   defp round_num(n), do: n
 
-  # The color input needs a #rrggbb value; pass anything else through
-  # as a neutral so the picker doesn't reject it.
-  defp normalize_color("#" <> _ = color) when byte_size(color) == 7, do: color
+  # The color input takes only a lowercase #rrggbb value. Shorthand #rgb is
+  # expanded (the text field keeps what was typed); anything else shows as a
+  # neutral so the picker doesn't reject it. `pickerValue` in
+  # priv/static/assets/phoenix_kit_og.js applies the same rule client-side.
+  defp normalize_color(color) when is_binary(color) do
+    case Regex.run(~r/\A#([0-9a-f]{3}|[0-9a-f]{6})\z/i, String.trim(color)) do
+      [_, <<r, g, b>>] -> String.downcase(<<?#, r, r, g, g, b, b>>)
+      [_, hex] -> String.downcase("#" <> hex)
+      nil -> "#000000"
+    end
+  end
+
   defp normalize_color(_), do: "#000000"
 end

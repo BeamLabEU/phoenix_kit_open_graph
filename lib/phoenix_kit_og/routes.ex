@@ -5,7 +5,7 @@ defmodule PhoenixKitOG.Routes do
 
   The two index routes (`/admin/open-graph` and `…/assignments`) are
   still registered via the `live_view:` field on their admin tabs in
-  `PhoenixKitOG.admin_tabs/0`; including them here as well would
+  `PhoenixKitOG`'s `c:PhoenixKit.Module.admin_tabs/0`; including them here as well would
   produce a duplicate-route error.
   """
 

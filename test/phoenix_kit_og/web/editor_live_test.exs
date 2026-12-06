@@ -297,6 +297,32 @@ defmodule PhoenixKitOG.Web.EditorLiveTest do
     end
   end
 
+  describe "colour fields" do
+    # The picker takes only #rrggbb; the text field beside it keeps what was stored.
+    for {stored, picker} <- [
+          {"#ABC", "#aabbcc"},
+          {"#0B1220", "#0b1220"},
+          {"#zzzzzz", "#000000"},
+          {"red", "#000000"}
+        ] do
+      test "a stored #{stored} shows the picker #{picker}", %{conn: conn} do
+        scene = Scene.new(width: 1200, height: 630, background: Scene.solid(unquote(stored)))
+        {_view, html} = mount_editor(conn, create_template("Colour #{unquote(stored)}", scene))
+
+        form =
+          html
+          |> LazyHTML.from_document()
+          |> LazyHTML.query("#og-canvas-color-form-bg_color")
+
+        assert form |> LazyHTML.query("input[type=color]") |> LazyHTML.attribute("value") ==
+                 [unquote(picker)]
+
+        assert form |> LazyHTML.query("input[type=text]") |> LazyHTML.attribute("value") ==
+                 [unquote(stored)]
+      end
+    end
+  end
+
   describe "variable names" do
     test "a name with a space stays a variable instead of flipping to constant text", %{
       conn: conn

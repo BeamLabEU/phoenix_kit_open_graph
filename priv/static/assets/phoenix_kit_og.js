@@ -51,6 +51,11 @@
   // field). An inline `oninput` did this; a Content-Security-Policy without
   // 'unsafe-inline' blocks inline handlers and no nonce covers an attribute.
   // Returns the element written to, or null.
+  //
+  // A colour input takes only a lowercase #rrggbb value and turns anything
+  // else into black, so text headed for the picker goes through
+  // `pickerValue`: shorthand #rgb is expanded, and a value that is not a
+  // colour yet (half typed) leaves the picker as it was.
   function mirrorInput(el) {
     if (!el || typeof el.getAttribute !== "function") return null;
     const side = el.getAttribute("data-pkog-mirror");
@@ -61,13 +66,27 @@
           ? el.previousElementSibling
           : null;
     if (!other) return null;
-    other.value = el.value;
+    const value = other.type === "color" ? pickerValue(el.value) : el.value;
+    if (value === null) return null;
+    other.value = value;
     return other;
+  }
+
+  // "#AbC" → "#aabbcc", "#A1B2C3" → "#a1b2c3", anything else → null. The
+  // same rule as `normalize_color/1` in editor_live/template.ex.
+  function pickerValue(text) {
+    const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(text == null ? "" : text).trim());
+    if (!m) return null;
+    const hex = m[1].toLowerCase();
+    return hex.length === 3
+      ? "#" + hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2]
+      : "#" + hex;
   }
 
   if (typeof module === "object" && module.exports) {
     module.exports.editorKeyAction = editorKeyAction;
     module.exports.mirrorInput = mirrorInput;
+    module.exports.pickerValue = pickerValue;
   }
 
   // Register once even if the bundle is somehow evaluated twice. No window

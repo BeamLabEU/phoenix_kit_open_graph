@@ -64,10 +64,6 @@ repo_available =
       PhoenixKitOG.Migrations.up_statements("public")
       |> Enum.each(&TestRepo.query!(&1))
 
-      og_tables? = true
-
-      Application.put_env(:phoenix_kit_og, :og_tables_present, og_tables?)
-
       # Tests that fake catalog states (`UPDATE pg_index ...`) need a
       # superuser; CI and dev roles often are not one.
       %{rows: [[superuser?]]} =
@@ -94,24 +90,13 @@ repo_available =
     end
   end
 
-og_tables_present =
-  repo_available and Application.get_env(:phoenix_kit_og, :og_tables_present, false)
-
-if repo_available and not og_tables_present do
-  IO.puts("""
-  \n  Resolved core has no OG tables (its V154 migration isn't applied) —
-     integration tests excluded. Run against local core:
-       PHOENIX_KIT_PATH=../phoenix_kit mix test
-  """)
-end
-
 PhoenixKit.PubSub.Manager.start_link([])
 PhoenixKit.ModuleRegistry.start_link([])
 
 # Start the test endpoint so Phoenix.LiveViewTest can drive the admin LVs.
 # Needs the repo: every LV loads from the DB at mount, so LiveCase tests are
 # `:integration`-tagged and excluded together with the rest when it's absent.
-if repo_available and og_tables_present do
+if repo_available do
   {:ok, _pid} = PhoenixKitOG.Test.Endpoint.start_link()
 end
 
@@ -139,7 +124,7 @@ end
    end, []}
 )
 
-exclude = if repo_available and og_tables_present, do: [], else: [:integration]
+exclude = if repo_available, do: [], else: [:integration]
 
 exclude =
   if Application.get_env(:phoenix_kit_og, :db_superuser, false) do

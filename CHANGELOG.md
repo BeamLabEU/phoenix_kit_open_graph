@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.5.0 - 2026-12-06
+
+### Changed
+
+- **Core floor raised to 3.10.0** (`>= 3.10.0 and < 4.0.0`). Hosts on core
+  2.x or on 3.x before 3.10 stay on 0.4.x. No migration.
+- Docs: `PhoenixKitOG.Migrations`, the README and AGENTS.md now say what
+  core 3.x does: core creates neither `phoenix_kit_og_*` table, this
+  module's chain builds them on a fresh host (and adopts, unchanged, the ones
+  core 2.x's `V154` built), and a future shape change needs a regenerated
+  manifest (`expected_schema.ex`), nothing from core. The README's install
+  snippet names current versions, `mix phoenix_kit.update`, and `resvg` as
+  the optional dependency it is.
+
+### Fixed
+
+- **The editor's colour fields work under a nonce Content-Security-Policy**
+  (`script-src 'self' 'nonce-…'`). The picker and the text field beside it
+  mirrored each other through inline `oninput` handlers, which such a
+  policy blocks; a delegated listener in `phoenix_kit_og.js`
+  (`data-pkog-mirror`) does it now. A lint test keeps inline handlers,
+  `javascript:` URLs and un-nonced `<script>`/`<style>` out of the markup.
+- The colour picker no longer turns black for a shorthand colour: `#abc`
+  shows as `#aabbcc`, and a half-typed value in the text field leaves the
+  picker as it was instead of resetting it.
+
 ## 0.4.0 - 2026-10-27
 
 ### Changed
@@ -10,7 +36,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- **The module supplies the manifest of its 1 tables** (`expected_schema/0`, `PhoenixKitOG.ExpectedSchema`), so `mix phoenix_kit.repair` and `mix phoenix_kit.doctor` check and repair them again, now from the module's own chain instead of core's manifest. Generated from `PhoenixKitOG.Migrations` by core's `dev_docs/squash/generate_module_manifest.exs`, never edited by hand. Core uses it from the first release after 2.64.1; before that nothing reads it. Repair is additive (it creates what is missing and reports the rest) and checks the tables only while the database is at the chain's current version. No migration.
+- **The module supplies the manifest of its 2 tables** (`expected_schema/0`, `expected_schema.ex`), so `mix phoenix_kit.repair` and `mix phoenix_kit.doctor` check and repair them again, now from the module's own chain instead of core's manifest. Generated from `PhoenixKitOG.Migrations` by core's `dev_docs/squash/generate_module_manifest.exs`, never edited by hand. Core uses it from the first release after 2.64.1; before that nothing reads it. Repair is additive (it creates what is missing and reports the rest) and checks the tables only while the database is at the chain's current version. No migration.
 
 ## 0.3.9 - 2026-10-13
 

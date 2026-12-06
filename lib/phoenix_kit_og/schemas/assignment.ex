@@ -2,7 +2,7 @@ defmodule PhoenixKitOG.Schemas.Assignment do
   @moduledoc """
   Binds a template to a scope inside a consumer module's hierarchy.
 
-  `module_key` is the consumer's `PhoenixKit.Module.module_key/0`
+  `module_key` is the consumer's `c:PhoenixKit.Module.module_key/0`
   (e.g. `"publishing"`). `scope_type` is the consumer-defined tier
   (`"default"`, `"group"`, `"post"`). `scope_uuid` is the row uuid at
   that tier, or `nil` for the module-wide `"default"` tier.
@@ -12,7 +12,7 @@ defmodule PhoenixKitOG.Schemas.Assignment do
       (module_key, scope_type) WHERE scope_uuid IS NULL
       (module_key, scope_type, scope_uuid) WHERE scope_uuid IS NOT NULL
 
-  (See core migration V154.)
+  (See `PhoenixKitOG.Migrations`.)
   """
 
   use Ecto.Schema
@@ -63,7 +63,7 @@ defmodule PhoenixKitOG.Schemas.Assignment do
     |> validate_length(:scope_type, max: 32)
     |> validate_slot_mapping()
     |> foreign_key_constraint(:template_uuid)
-    # The two V154 partial unique indexes enforce one assignment per
+    # The two partial unique indexes enforce one assignment per
     # (module_key, scope_type[, scope_uuid]). Declaring them here turns a
     # concurrent double-insert (or a retry racing a first success) into a
     # friendly {:error, changeset} instead of a raised Ecto.ConstraintError

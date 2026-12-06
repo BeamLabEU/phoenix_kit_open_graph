@@ -28,21 +28,27 @@ Add `phoenix_kit_og` to your `mix.exs` deps, alongside `phoenix_kit` itself:
 ```elixir
 def deps do
   [
-    {:phoenix_kit, "~> 1.7"},
-    {:phoenix_kit_og, "~> 0.3"}
+    {:phoenix_kit, "~> 3.10"},
+    {:phoenix_kit_og, "~> 0.5"},
+    # Optional: the precompiled SVG → PNG NIF (see below).
+    {:resvg, "~> 0.5"}
   ]
 end
 ```
 
-Then `mix deps.get`. PhoenixKit's module auto-discovery picks it up on next
-boot — no config or router changes needed. Enable it from the PhoenixKit
+Then `mix deps.get` and `mix phoenix_kit.update`, which runs this module's
+migrations (`PhoenixKitOG.Migrations`: core 3.x no longer creates the two
+`phoenix_kit_og_*` tables; on a host upgraded from core 2.x the chain adopts
+the existing ones unchanged). PhoenixKit's module auto-discovery picks the
+module up on next boot — no config or router changes needed. Enable it from the PhoenixKit
 admin dashboard (OpenGraph tab), which flips the `phoenix_kit_og_enabled`
 setting.
 
-Rendering prefers the precompiled `:resvg` NIF (already a dependency); if
-that NIF can't load on your host, it falls back to the `resvg` CLI,
-`rsvg-convert`, or ImageMagick — install one of those as a system package if
-you're on an unusual target.
+Rendering prefers the precompiled `:resvg` NIF. It is an optional
+dependency — add `{:resvg, "~> 0.5"}` to your own deps to use it (it pins
+`rustler_precompiled ~> 0.8.1`, which is why this package does not require
+it). Without the NIF, rendering falls back to the `resvg` CLI,
+`rsvg-convert`, or ImageMagick — install one of those as a system package.
 
 ## Quick start
 
@@ -128,7 +134,9 @@ there's no separate row to clean up.
 | `phoenix_kit` | Module behaviour, Settings API, admin dashboard integration |
 | `phoenix_live_view` | Template/assignment editor LiveViews |
 | `ecto_sql` | Template and assignment schemas |
-| `resvg` | SVG → PNG rasterization (precompiled NIF) |
+| `open_fresco` | Scene model, editor stage, SVG layout and rasterizer chain |
+| `unicode_string` | UAX #14 line breaking (CJK, Thai) for text layout |
+| `resvg` (optional) | SVG → PNG rasterization (precompiled NIF) |
 
 ## License
 

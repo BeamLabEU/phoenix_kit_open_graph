@@ -1,7 +1,7 @@
 defmodule PhoenixKitOG.MixProject do
   use Mix.Project
 
-  @version "0.4.0"
+  @version "0.5.0"
   @source_url "https://github.com/BeamLabEU/phoenix_kit_og"
 
   def project do
@@ -83,9 +83,9 @@ defmodule PhoenixKitOG.MixProject do
 
   defp deps do
     [
-      # Floor 3.5.0 (the ecosystem-wide minimum), ceiling open through every
-      # core 3.x (see test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.5.0 and < 4.0.0"),
+      # Floor 3.10.0, ceiling open through every core 3.x (see
+      # test/core_pin_conformance_test.exs).
+      pk_dep(:phoenix_kit, ">= 3.10.0 and < 4.0.0"),
       {:phoenix_live_view, "~> 1.1"},
       {:ecto_sql, "~> 3.13"},
       # Scene model + editor stage + server-side SVG/PNG rendering for OG
@@ -100,8 +100,8 @@ defmodule PhoenixKitOG.MixProject do
       # estimate-based space-splitting isn't enough.
       {:unicode_string, "~> 1.0"},
       # SVG → PNG rendering. Ships a precompiled NIF via rustler_precompiled
-      # — no system binary needed in the common case. Optional: resvg 0.5.0
-      # (the latest on Hex) hard-pins `rustler_precompiled ~> 0.8.1`, which
+      # — no system binary needed in the common case. Optional: resvg (0.5.x
+      # and 0.6.x alike) hard-pins `rustler_precompiled ~> 0.8.1`, which
       # can conflict with a host app that needs a newer rustler_precompiled
       # for something else (there's no resvg release compatible with it —
       # this is an upstream constraint, not ours to loosen). Render.Rasterizer
