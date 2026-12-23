@@ -28,7 +28,7 @@ Add `phoenix_kit_og` to your `mix.exs` deps, alongside `phoenix_kit` itself:
 ```elixir
 def deps do
   [
-    {:phoenix_kit, "~> 3.10"},
+    {:phoenix_kit, "~> 3.13"},
     {:phoenix_kit_og, "~> 0.5"},
     # Optional: the precompiled SVG → PNG NIF (see below).
     {:resvg, "~> 0.5"}

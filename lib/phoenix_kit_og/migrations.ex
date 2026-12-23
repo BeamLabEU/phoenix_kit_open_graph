@@ -24,7 +24,7 @@ defmodule PhoenixKitOG.Migrations do
   `:phoenix_kit_og`, and no core version touches them any more), dropped
   them from core's own `ExpectedSchema` manifest, and checks them against
   this module's manifest instead (`lib/phoenix_kit_og/expected_schema.ex`, through
-  `expected_schema/0`). This package's core floor (3.10.0) is past that
+  `expected_schema/0`). This package's core floor (3.13.0) is past that
   point. A host that came up through core 2.x still has the tables `V154`
   built; a fresh 3.x host gets them from this chain's V1.
 

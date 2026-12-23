@@ -83,9 +83,9 @@ defmodule PhoenixKitOG.MixProject do
 
   defp deps do
     [
-      # Floor 3.10.0, ceiling open through every core 3.x (see
+      # Floor 3.13.0, ceiling open through every core 3.x (see
       # test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.10.0 and < 4.0.0"),
+      pk_dep(:phoenix_kit, ">= 3.13.0 and < 4.0.0"),
       {:phoenix_live_view, "~> 1.1"},
       {:ecto_sql, "~> 3.13"},
       # Scene model + editor stage + server-side SVG/PNG rendering for OG
