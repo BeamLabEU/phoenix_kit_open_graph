@@ -14,7 +14,7 @@ config :phoenix_kit_og, PhoenixKitOG.Test.Repo,
 
 config :phoenix_kit, repo: PhoenixKitOG.Test.Repo
 
-config :phoenix, :json_library, Jason
+config :phoenix, :json_library, JSON
 
 config :logger, level: :warning
 
