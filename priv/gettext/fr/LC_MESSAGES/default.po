@@ -11,23 +11,23 @@ msgstr ""
 "Language: fr\n"
 "Plural-Forms: nplurals=2; plural=(n>1);\n"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1090
+#: lib/phoenix_kit_og/web/assignments_live.ex:1102
 #, elixir-autogen, elixir-format
 msgid "(draft)"
 msgstr "(brouillon)"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:755
-#: lib/phoenix_kit_og/web/assignments_live.ex:900
+#: lib/phoenix_kit_og/web/assignments_live.ex:765
+#: lib/phoenix_kit_og/web/assignments_live.ex:921
 #, elixir-autogen, elixir-format
 msgid "(none)"
 msgstr "(aucun)"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:606
+#: lib/phoenix_kit_og/web/assignments_live.ex:617
 #, elixir-autogen, elixir-format
 msgid "(untitled)"
 msgstr "(sans titre)"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:856
+#: lib/phoenix_kit_og/web/assignments_live.ex:877
 #, elixir-autogen, elixir-format
 msgid "A specific Publishing group"
 msgstr "Un groupe Publishing précis"
@@ -47,17 +47,17 @@ msgstr "Aligner"
 msgid "An {{ImageN}} slot to wire later."
 msgstr "Un emplacement {{ImageN}} à relier plus tard."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:844
+#: lib/phoenix_kit_og/web/assignments_live.ex:865
 #, elixir-autogen, elixir-format
 msgid "Applies to"
 msgstr "S’applique à"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:656
+#: lib/phoenix_kit_og/web/assignments_live.ex:667
 #, elixir-autogen, elixir-format
 msgid "Assign template"
 msgstr "Attribuer un modèle"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:828
+#: lib/phoenix_kit_og/web/assignments_live.ex:844
 #, elixir-autogen, elixir-format
 msgid "Assign template for…"
 msgstr "Attribuer un modèle à…"
@@ -82,7 +82,7 @@ msgstr "Arrière-plan"
 msgid "Bring to front"
 msgstr "Mettre au premier plan"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:958
+#: lib/phoenix_kit_og/web/assignments_live.ex:976
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Annuler"
@@ -102,7 +102,7 @@ msgstr "Changer"
 msgid "Changes autosave 800ms after each edit. Ctrl+S saves immediately."
 msgstr "Les modifications sont enregistrées automatiquement 800 ms après chaque changement. Ctrl+S enregistre immédiatement."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1257
+#: lib/phoenix_kit_og/web/assignments_live.ex:1271
 #, elixir-autogen, elixir-format
 msgid "Choose"
 msgstr "Choisir"
@@ -112,12 +112,12 @@ msgstr "Choisir"
 msgid "Choose image"
 msgstr "Choisir une image"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1265
+#: lib/phoenix_kit_og/web/assignments_live.ex:1279
 #, elixir-autogen, elixir-format
 msgid "Clear"
 msgstr "Effacer"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:719
+#: lib/phoenix_kit_og/web/assignments_live.ex:728
 #, elixir-autogen, elixir-format
 msgid "Click \"Assign template\" above to link a template to the module or a group."
 msgstr "Cliquez sur « Attribuer un modèle » ci-dessus pour lier un modèle au module ou à un groupe."
@@ -145,7 +145,7 @@ msgstr "Contenu"
 msgid "Corner radius"
 msgstr "Rayon des coins"
 
-#: lib/phoenix_kit_og/web/templates_live.ex:41
+#: lib/phoenix_kit_og/web/templates_live.ex:40
 #, elixir-autogen, elixir-format
 msgid "Could not delete template."
 msgstr "Impossible de supprimer le modèle."
@@ -160,12 +160,12 @@ msgstr "Impossible de supprimer l’attribution."
 msgid "Could not rename template."
 msgstr "Impossible de renommer le modèle."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:662
+#: lib/phoenix_kit_og/web/assignments_live.ex:673
 #, elixir-autogen, elixir-format
 msgid "Create a template first on the"
 msgstr "Créez d’abord un modèle sur la page"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:967
+#: lib/phoenix_kit_og/web/assignments_live.ex:985
 #, elixir-autogen, elixir-format
 msgid "Create assignment"
 msgstr "Créer l’attribution"
@@ -180,43 +180,43 @@ msgstr "Langue actuelle"
 msgid "Current page URL"
 msgstr "URL de la page actuelle"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1181
+#: lib/phoenix_kit_og/web/assignments_live.ex:1194
 #, elixir-autogen, elixir-format
 msgid "Custom text…"
 msgstr "Texte personnalisé…"
 
-#: lib/phoenix_kit_og/web/templates_live.ex:55
+#: lib/phoenix_kit_og/web/templates_live.ex:54
 #, elixir-autogen, elixir-format
 msgid "Delete %{name}?"
 msgstr "Supprimer %{name} ?"
 
-#: lib/phoenix_kit_og/web/templates_live.ex:37
+#: lib/phoenix_kit_og/web/templates_live.ex:36
 #, elixir-autogen, elixir-format
 msgid "Deleted “%{name}”."
 msgstr "« %{name} » supprimé."
 
-#: lib/phoenix_kit_og/web/templates_live.ex:112
+#: lib/phoenix_kit_og/web/templates_live.ex:111
 #, elixir-autogen, elixir-format
 msgid "Deleting…"
 msgstr "Suppression…"
 
-#: lib/phoenix_kit_og/web/templates_live.ex:74
+#: lib/phoenix_kit_og/web/templates_live.ex:73
 #, elixir-autogen, elixir-format
 msgid "Designs used to compose OG share images. Assignments page binds each template to a module, group, or post."
 msgstr "Maquettes servant à composer les images de partage OG. La page Attributions lie chaque modèle à un module, un groupe ou un article."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:771
+#: lib/phoenix_kit_og/web/assignments_live.ex:781
 #: lib/phoenix_kit_og/web/editor_live.ex:540
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "Modifier"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:828
+#: lib/phoenix_kit_og/web/assignments_live.ex:844
 #, elixir-autogen, elixir-format
 msgid "Edit assignment"
 msgstr "Modifier l’attribution"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:644
+#: lib/phoenix_kit_og/web/assignments_live.ex:655
 #, elixir-autogen, elixir-format
 msgid "Every template binding is listed below. Most-specific wins — a per-group assignment overrides the module default."
 msgstr "Toutes les liaisons de modèles figurent ci-dessous. La plus spécifique l’emporte : une attribution par groupe remplace celle par défaut du module."
@@ -245,20 +245,20 @@ msgstr "Depuis le réglage project_title"
 msgid "Full URL of the page carrying this OG image"
 msgstr "URL complète de la page qui porte cette image OG"
 
-#: lib/phoenix_kit_og/web/templates_live.ex:128
+#: lib/phoenix_kit_og/web/templates_live.ex:127
 #, elixir-autogen, elixir-format
 msgid "Go to assignments →"
 msgstr "Aller aux attributions →"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:869
-#: lib/phoenix_kit_og/web/assignments_live.ex:1006
+#: lib/phoenix_kit_og/web/assignments_live.ex:892
+#: lib/phoenix_kit_og/web/assignments_live.ex:1020
 #, elixir-autogen, elixir-format
 msgid "Group"
 msgstr "Groupe"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1289
-#: lib/phoenix_kit_og/web/assignments_live.ex:1292
-#: lib/phoenix_kit_og/web/assignments_live.ex:1295
+#: lib/phoenix_kit_og/web/assignments_live.ex:1303
+#: lib/phoenix_kit_og/web/assignments_live.ex:1306
+#: lib/phoenix_kit_og/web/assignments_live.ex:1309
 #, elixir-autogen, elixir-format
 msgid "Group: %{name}"
 msgstr "Groupe : %{name}"
@@ -299,28 +299,28 @@ msgstr "JavaScript est désactivé : l’éditeur de modèles en a besoin pour d
 msgid "Left"
 msgstr "Gauche"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1201
+#: lib/phoenix_kit_og/web/assignments_live.ex:1215
 #, elixir-autogen, elixir-format
 msgid "Literal text (or {{name}} / [[name]])"
 msgstr "Texte littéral (ou {{name}} / [[name]])"
 
 #: lib/phoenix_kit_og/web/editor_live.ex:539
-#: lib/phoenix_kit_og/web/templates_live.ex:81
+#: lib/phoenix_kit_og/web/templates_live.ex:80
 #, elixir-autogen, elixir-format
 msgid "New template"
 msgstr "Nouveau modèle"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:888
+#: lib/phoenix_kit_og/web/assignments_live.ex:909
 #, elixir-autogen, elixir-format
 msgid "No active publishing groups found."
 msgstr "Aucun groupe Publishing actif trouvé."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:716
+#: lib/phoenix_kit_og/web/assignments_live.ex:726
 #, elixir-autogen, elixir-format
 msgid "No assignments yet."
 msgstr "Aucune attribution pour l’instant."
 
-#: lib/phoenix_kit_og/web/templates_live.ex:90
+#: lib/phoenix_kit_og/web/templates_live.ex:89
 #, elixir-autogen, elixir-format
 msgid "No templates yet. The visual editor is coming next — for now you can create a default starter to verify the integration."
 msgstr "Aucun modèle pour l’instant. L’éditeur visuel arrive ensuite ; en attendant, vous pouvez créer un modèle de départ pour vérifier l’intégration."
@@ -330,17 +330,17 @@ msgstr "Aucun modèle pour l’instant. L’éditeur visuel arrive ensuite ; en 
 msgid "Not found."
 msgstr "Introuvable."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1065
+#: lib/phoenix_kit_og/web/assignments_live.ex:1077
 #, elixir-autogen, elixir-format
 msgid "OG preview"
 msgstr "Aperçu OG"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:642
+#: lib/phoenix_kit_og/web/assignments_live.ex:653
 #, elixir-autogen, elixir-format
 msgid "OpenGraph assignments"
 msgstr "Attributions OpenGraph"
 
-#: lib/phoenix_kit_og/web/templates_live.ex:72
+#: lib/phoenix_kit_og/web/templates_live.ex:71
 #, elixir-autogen, elixir-format
 msgid "OpenGraph templates"
 msgstr "Modèles OpenGraph"
@@ -350,7 +350,7 @@ msgstr "Modèles OpenGraph"
 msgid "Pick a publishing group."
 msgstr "Choisissez un groupe Publishing."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:994
+#: lib/phoenix_kit_og/web/assignments_live.ex:1008
 #, elixir-autogen, elixir-format
 msgid "Pick a real post to preview against its data."
 msgstr "Choisissez un vrai article pour prévisualiser avec ses données."
@@ -360,22 +360,22 @@ msgstr "Choisissez un vrai article pour prévisualiser avec ses données."
 msgid "Pick a template first."
 msgstr "Choisissez d’abord un modèle."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:831
+#: lib/phoenix_kit_og/web/assignments_live.ex:847
 #, elixir-autogen, elixir-format
 msgid "Pick what this assignment applies to, choose a template, and wire its slots — save when you're done."
 msgstr "Choisissez à quoi s’applique cette attribution, sélectionnez un modèle et reliez ses emplacements, puis enregistrez."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1028
+#: lib/phoenix_kit_og/web/assignments_live.ex:1039
 #, elixir-autogen, elixir-format
 msgid "Post"
 msgstr "Article"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:991
+#: lib/phoenix_kit_og/web/assignments_live.ex:1005
 #, elixir-autogen, elixir-format
 msgid "Preview"
 msgstr "Aperçu"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1076
+#: lib/phoenix_kit_og/web/assignments_live.ex:1088
 #, elixir-autogen, elixir-format
 msgid "Preview appears once a template is selected."
 msgstr "L’aperçu apparaît dès qu’un modèle est sélectionné."
@@ -397,24 +397,24 @@ msgstr "Le rendu de l’aperçu nécessite le NIF resvg : vérifiez que la dépe
 msgid "Rectangle"
 msgstr "Rectangle"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:780
+#: lib/phoenix_kit_og/web/assignments_live.ex:790
 #: lib/phoenix_kit_og/web/editor_live/template.ex:989
 #: lib/phoenix_kit_og/web/editor_live/template.ex:1322
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr "Retirer"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:778
+#: lib/phoenix_kit_og/web/assignments_live.ex:788
 #, elixir-autogen, elixir-format
 msgid "Remove this assignment?"
 msgstr "Retirer cette attribution ?"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:777
+#: lib/phoenix_kit_og/web/assignments_live.ex:787
 #, elixir-autogen, elixir-format
 msgid "Removing…"
 msgstr "Retrait…"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1056
+#: lib/phoenix_kit_og/web/assignments_live.ex:1068
 #, elixir-autogen, elixir-format
 msgid "Rendering…"
 msgstr "Rendu…"
@@ -430,7 +430,7 @@ msgstr "Droite"
 msgid "Sample Post Title"
 msgstr "Titre d’article d’exemple"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:967
+#: lib/phoenix_kit_og/web/assignments_live.ex:985
 #: lib/phoenix_kit_og/web/editor_live/template.ex:289
 #, elixir-autogen, elixir-format
 msgid "Save"
@@ -451,7 +451,7 @@ msgstr "Échec de l’enregistrement, veuillez réessayer."
 msgid "Saved"
 msgstr "Enregistré"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:963
+#: lib/phoenix_kit_og/web/assignments_live.ex:981
 #: lib/phoenix_kit_og/web/editor_live/template.ex:286
 #, elixir-autogen, elixir-format
 msgid "Saving…"
@@ -508,23 +508,23 @@ msgstr "Image fixe"
 msgid "Static text"
 msgstr "Texte fixe"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:916
+#: lib/phoenix_kit_og/web/assignments_live.ex:937
 #: lib/phoenix_kit_og/web/editor_live/template.ex:501
 #, elixir-autogen, elixir-format
 msgid "Template"
 msgstr "Modèle"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:754
+#: lib/phoenix_kit_og/web/assignments_live.ex:764
 #, elixir-autogen, elixir-format
 msgid "Template:"
 msgstr "Modèle :"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:664
+#: lib/phoenix_kit_og/web/assignments_live.ex:675
 #, elixir-autogen, elixir-format
 msgid "Templates"
 msgstr "Modèles"
 
-#: lib/phoenix_kit_og/web/templates_live.ex:124
+#: lib/phoenix_kit_og/web/templates_live.ex:123
 #, elixir-autogen, elixir-format
 msgid "Templates listed here can be bound to modules, groups, or posts from the Assignments tab."
 msgstr "Les modèles listés ici peuvent être liés à des modules, des groupes ou des articles depuis l’onglet Attributions."
@@ -546,7 +546,7 @@ msgstr "Variable de texte"
 msgid "This is a sample post description — the way readers will see the intro before they click through."
 msgstr "Voici une description d’article d’exemple : c’est ainsi que les lecteurs verront l’introduction avant de cliquer."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1111
+#: lib/phoenix_kit_og/web/assignments_live.ex:1123
 #, elixir-autogen, elixir-format
 msgid "This template has no {{slots}} — nothing to wire."
 msgstr "Ce modèle n’a aucun {{slots}} : rien à relier."
@@ -572,13 +572,13 @@ msgstr "Variable"
 msgid "Variable name"
 msgstr "Nom de la variable"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1169
+#: lib/phoenix_kit_og/web/assignments_live.ex:1182
 #, elixir-autogen, elixir-format
 msgid "Variables"
 msgstr "Variables"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:853
-#: lib/phoenix_kit_og/web/assignments_live.ex:1284
+#: lib/phoenix_kit_og/web/assignments_live.ex:876
+#: lib/phoenix_kit_og/web/assignments_live.ex:1298
 #, elixir-autogen, elixir-format
 msgid "Whole Publishing module (default)"
 msgstr "Tout le module Publishing (par défaut)"
@@ -588,12 +588,12 @@ msgstr "Tout le module Publishing (par défaut)"
 msgid "Width"
 msgstr "Largeur"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1107
+#: lib/phoenix_kit_og/web/assignments_live.ex:1119
 #, elixir-autogen, elixir-format
 msgid "Wire template slots"
 msgstr "Relier les emplacements du modèle"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1070
+#: lib/phoenix_kit_og/web/assignments_live.ex:1082
 #, elixir-autogen, elixir-format
 msgid "Wired variables resolve against the selected post; custom values pass through verbatim; unwired image slots get a stand-in."
 msgstr "Les variables reliées sont résolues avec l’article sélectionné ; les valeurs personnalisées sont reprises telles quelles ; les emplacements d’image non reliés reçoivent un substitut."
@@ -602,11 +602,6 @@ msgstr "Les variables reliées sont résolues avec l’article sélectionné ; l
 #, elixir-autogen, elixir-format
 msgid "You type the content."
 msgstr "Vous saisissez le contenu."
-
-#: lib/phoenix_kit_og/web/assignments_live.ex:972
-#, elixir-autogen, elixir-format
-msgid "close"
-msgstr "fermer"
 
 #: lib/phoenix_kit_og/variables.ex:101
 #, elixir-autogen, elixir-format
@@ -623,42 +618,42 @@ msgstr "p. ex. example.com"
 msgid "e.g. https://example.com"
 msgstr "p. ex. https://example.com"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:666
+#: lib/phoenix_kit_og/web/assignments_live.ex:677
 #, elixir-autogen, elixir-format
 msgid "page."
 msgstr "."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:758
+#: lib/phoenix_kit_og/web/assignments_live.ex:768
 #, elixir-autogen, elixir-format
 msgid "slots wired"
 msgstr "emplacements reliés"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1168
+#: lib/phoenix_kit_og/web/assignments_live.ex:1181
 #, elixir-autogen, elixir-format
 msgid "— Not wired —"
 msgstr "— Non relié —"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1037
+#: lib/phoenix_kit_og/web/assignments_live.ex:1048
 #, elixir-autogen, elixir-format
 msgid "— no posts in group —"
 msgstr "— aucun article dans le groupe —"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1010
+#: lib/phoenix_kit_og/web/assignments_live.ex:1026
 #, elixir-autogen, elixir-format
 msgid "— none —"
 msgstr "— aucun —"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:877
+#: lib/phoenix_kit_og/web/assignments_live.ex:902
 #, elixir-autogen, elixir-format
 msgid "— pick a group —"
 msgstr "— choisir un groupe —"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1039
+#: lib/phoenix_kit_og/web/assignments_live.ex:1050
 #, elixir-autogen, elixir-format
 msgid "— pick a post —"
 msgstr "— choisir un article —"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:924
+#: lib/phoenix_kit_og/web/assignments_live.ex:947
 #, elixir-autogen, elixir-format
 msgid "— pick a template —"
 msgstr "— choisir un modèle —"
@@ -943,12 +938,12 @@ msgstr "Attributions"
 
 #: lib/phoenix_kit_og/web/assignments_live.ex:49
 #: lib/phoenix_kit_og/web/editor_live.ex:544
-#: lib/phoenix_kit_og/web/templates_live.ex:18
+#: lib/phoenix_kit_og/web/templates_live.ex:17
 #, elixir-autogen, elixir-format
 msgid "OpenGraph"
 msgstr "OpenGraph"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:861
+#: lib/phoenix_kit_og/web/assignments_live.ex:884
 #, elixir-autogen, elixir-format
 msgid "An assignment keeps the scope it was created for. To move it, remove it and assign the template again."
 msgstr "Une attribution conserve la portée pour laquelle elle a été créée. Pour la déplacer, retirez-la puis attribuez de nouveau le modèle."
@@ -958,24 +953,24 @@ msgstr "Une attribution conserve la portée pour laquelle elle a été créée. 
 msgid "Could not create a template."
 msgstr "Impossible de créer le modèle."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:385
+#: lib/phoenix_kit_og/web/assignments_live.ex:397
 #, elixir-autogen, elixir-format
 msgid "Could not save the assignment."
 msgstr "Impossible d’enregistrer l’attribution."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1180
+#: lib/phoenix_kit_og/web/assignments_live.ex:1193
 #, elixir-autogen, elixir-format
 msgid "Custom (pick a media file)"
 msgstr "Personnalisée (choisissez un fichier média)"
 
-#: lib/phoenix_kit_og/web/templates_live.ex:58
+#: lib/phoenix_kit_og/web/templates_live.ex:57
 #, elixir-autogen, elixir-format
 msgid "Delete %{name}? %{count} assignment uses this template and will be removed with it."
 msgid_plural "Delete %{name}? %{count} assignments use this template and will be removed with it."
 msgstr[0] "Supprimer %{name} ? %{count} attribution utilise ce modèle et sera supprimée avec lui."
 msgstr[1] "Supprimer %{name} ? %{count} attributions utilisent ce modèle et seront supprimées avec lui."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:910
+#: lib/phoenix_kit_og/web/assignments_live.ex:931
 #, elixir-autogen, elixir-format
 msgid "Edit the existing assignment"
 msgstr "Modifier l’attribution existante"
@@ -986,22 +981,22 @@ msgstr "Modifier l’attribution existante"
 msgid "Letters, digits and underscores only."
 msgstr "Lettres, chiffres et tirets bas uniquement."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1247
+#: lib/phoenix_kit_og/web/assignments_live.ex:1261
 #, elixir-autogen, elixir-format
 msgid "Media file UUID"
 msgstr "UUID du fichier média"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1271
+#: lib/phoenix_kit_og/web/assignments_live.ex:1285
 #, elixir-autogen, elixir-format
 msgid "Remote image URLs are not loaded, so this image would be left off the public card. Pick a media file instead."
 msgstr "Les URL d’images distantes ne sont pas chargées ; cette image serait donc absente de la carte publique. Choisissez plutôt un fichier média."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:898
+#: lib/phoenix_kit_og/web/assignments_live.ex:919
 #, elixir-autogen, elixir-format
 msgid "This scope already has an assignment (template “%{name}”). Saving here would replace it, so it is not allowed — edit the existing assignment instead."
 msgstr "Cette portée a déjà une attribution (modèle « %{name} »). Enregistrer ici la remplacerait, ce n’est donc pas autorisé : modifiez plutôt l’attribution existante."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:391
+#: lib/phoenix_kit_og/web/assignments_live.ex:402
 #, elixir-autogen, elixir-format
 msgid "This scope already has an assignment. Edit that one instead."
 msgstr "Cette portée a déjà une attribution. Modifiez plutôt celle-ci."

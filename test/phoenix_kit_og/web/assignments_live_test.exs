@@ -65,7 +65,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLiveTest do
     view = mount_page(conn)
 
     assert has_element?(view, "#og-assign-modal")
-    refute has_element?(view, "#og-assign-modal.modal-open")
+    refute has_element?(view, ~s(#og-assign-modal[data-show="true"]))
   end
 
   describe "the modal" do
@@ -75,7 +75,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLiveTest do
 
       html = render_click(view, "open_new")
 
-      assert html =~ "modal-open"
+      assert has_element?(view, ~s(#og-assign-modal[data-show="true"]))
       assert html =~ template.name
       assert has_element?(view, ~s(form[id="og-wire-slot-form-Title"]))
       assert has_element?(view, "#og-preview-group-form")
@@ -138,7 +138,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLiveTest do
         |> form(~s(form[id="og-wire-slot-custom-form-Title"]), %{"value" => "Typed"})
         |> render_submit()
 
-      assert html =~ "modal-open"
+      assert has_element?(view, ~s(#og-assign-modal[data-show="true"]))
       assert html =~ ~s(value="Typed")
       assert assignment("default", nil) == nil
     end
@@ -171,7 +171,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLiveTest do
       html = render_click(view, "save_edit")
 
       assert html =~ "Assignment saved."
-      refute has_element?(view, "#og-assign-modal.modal-open")
+      refute has_element?(view, ~s(#og-assign-modal[data-show="true"]))
 
       saved = assignment("default", nil)
       assert saved.template_uuid == template.uuid
@@ -507,7 +507,8 @@ defmodule PhoenixKitOG.Web.AssignmentsLiveTest do
 
       send(view.pid, {:something, :unexpected})
 
-      assert render_click(view, "open_new") =~ "modal-open"
+      render_click(view, "open_new")
+      assert has_element?(view, ~s(#og-assign-modal[data-show="true"]))
     end
   end
 

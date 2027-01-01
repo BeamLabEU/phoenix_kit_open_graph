@@ -721,15 +721,14 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
     ~H"""
     <section class="space-y-2">
       <%= if @assignments == [] do %>
-        <div class="rounded-lg border border-base-300 bg-base-100 px-4 py-8 text-center">
-          <.icon name="hero-arrows-pointing-in" class="w-8 h-8 mx-auto text-base-content/30" />
-          <p class="mt-2 text-sm text-base-content/60">
-            {gettext("No assignments yet.")}
-          </p>
-          <p class="text-xs text-base-content/50 mt-1">
-            {gettext(~S|Click "Assign template" above to link a template to the module or a group.|)}
-          </p>
-        </div>
+        <.empty_state
+          icon="hero-arrows-pointing-in"
+          title={gettext("No assignments yet.")}
+          description={
+            gettext(~S|Click "Assign template" above to link a template to the module or a group.|)
+          }
+          class="rounded-lg border border-base-300 bg-base-100 px-4 py-8"
+        />
       <% else %>
         <ul class="divide-y divide-base-300 rounded-lg border border-base-300 bg-base-100 overflow-hidden">
           <li :for={a <- @assignments}>
@@ -831,11 +830,17 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
       |> assign(:slots, slots)
 
     ~H"""
-    <dialog id="og-assign-modal" class={["modal", @show && "modal-open"]} open={@show}>
-      <div class="modal-box max-w-3xl">
+    <.modal
+      id="og-assign-modal"
+      show={@show}
+      on_close="cancel_edit"
+      keep_in_dom
+      max_width="3xl"
+      max_height="80vh"
+    >
         <div class="flex items-start justify-between mb-3">
           <div>
-            <h3 class="font-bold text-lg">
+            <h3 id="og-assign-modal-title" class="font-bold text-lg">
               {if @is_new, do: gettext("Assign template for…"), else: gettext("Edit assignment")}
             </h3>
             <p class="text-xs text-base-content/60 mt-0.5">
@@ -844,7 +849,12 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
               )}
             </p>
           </div>
-          <button type="button" phx-click="cancel_edit" class="btn btn-sm btn-circle btn-ghost">
+          <button
+            type="button"
+            phx-click="cancel_edit"
+            class="btn btn-sm btn-circle btn-ghost"
+            aria-label={Gettext.gettext(PhoenixKitWeb.Gettext, "Close")}
+          >
             <.icon name="hero-x-mark" class="w-4 h-4" />
           </button>
         </div>
@@ -859,14 +869,16 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
               phx-change="edit_change_scope"
               phx-submit="edit_change_scope"
             >
-              <select name="scope" class="select select-sm w-full" disabled={not @is_new}>
-                <option value="default" selected={@state.scope == "default"}>
-                  {gettext("Whole Publishing module (default)")}
-                </option>
-                <option value="group" selected={@state.scope == "group"}>
-                  {gettext("A specific Publishing group")}
-                </option>
-              </select>
+              <.select
+                name="scope"
+                value={@state.scope}
+                options={[
+                  {gettext("Whole Publishing module (default)"), "default"},
+                  {gettext("A specific Publishing group"), "group"}
+                ]}
+                class="select-sm"
+                disabled={not @is_new}
+              />
             </form>
             <p :if={not @is_new} class="text-xs text-base-content/50 mt-1">
               {gettext(
@@ -884,16 +896,14 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
               phx-change="edit_change_group"
               phx-submit="edit_change_group"
             >
-              <select name="group_uuid" class="select select-sm w-full" disabled={not @is_new}>
-                <option value="">{gettext("— pick a group —")}</option>
-                <option
-                  :for={g <- @groups}
-                  value={g["uuid"]}
-                  selected={@state.group_uuid == g["uuid"]}
-                >
-                  {g["name"] || g["slug"]}
-                </option>
-              </select>
+              <.select
+                name="group_uuid"
+                value={@state.group_uuid}
+                prompt={gettext("— pick a group —")}
+                options={Enum.map(@groups, &{&1["name"] || &1["slug"], &1["uuid"]})}
+                class="select-sm"
+                disabled={not @is_new}
+              />
             </form>
             <p :if={@groups == []} class="text-xs text-warning mt-1">
               {gettext("No active publishing groups found.")}
@@ -931,16 +941,13 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
               phx-change="edit_change_template"
               phx-submit="edit_change_template"
             >
-              <select name="template_uuid" class="select select-sm w-full">
-                <option value="">{gettext("— pick a template —")}</option>
-                <option
-                  :for={t <- @templates}
-                  value={t.uuid}
-                  selected={@state.template_uuid == t.uuid}
-                >
-                  {t.name}
-                </option>
-              </select>
+              <.select
+                name="template_uuid"
+                value={@state.template_uuid}
+                prompt={gettext("— pick a template —")}
+                options={Enum.map(@templates, &{&1.name, &1.uuid})}
+                class="select-sm"
+              />
             </form>
           </div>
 
@@ -978,11 +985,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
             {if @is_new, do: gettext("Create assignment"), else: gettext("Save")}
           </button>
         </div>
-      </div>
-      <form method="dialog" class="modal-backdrop">
-        <button type="button" phx-click="cancel_edit">{gettext("close")}</button>
-      </form>
-    </dialog>
+    </.modal>
     """
   end
 
@@ -1017,16 +1020,13 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
               {gettext("Group")}
             </span>
           </label>
-          <select name="group_slug" class="select select-xs w-full">
-            <option value="">{gettext("— none —")}</option>
-            <option
-              :for={g <- @groups}
-              value={g["slug"]}
-              selected={@group_slug == g["slug"]}
-            >
-              {g["name"] || g["slug"]}
-            </option>
-          </select>
+          <.select
+            name="group_slug"
+            value={@group_slug}
+            prompt={gettext("— none —")}
+            options={Enum.map(@groups, &{&1["name"] || &1["slug"], &1["slug"]})}
+            class="select-xs"
+          />
         </form>
 
         <form
@@ -1039,9 +1039,9 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
               {gettext("Post")}
             </span>
           </label>
+          <label class="select select-xs w-full">
           <select
             name="post_uuid"
-            class="select select-xs w-full"
             disabled={@posts == []}
           >
             <%= if @posts == [] do %>
@@ -1057,6 +1057,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
               </option>
             <% end %>
           </select>
+          </label>
         </form>
       </div>
 
@@ -1175,7 +1176,8 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
           phx-submit="edit_wire_slot"
         >
           <input type="hidden" name="slot" value={@slot.name} />
-          <select name="variable" class="select select-sm w-full">
+          <label class="select select-sm w-full">
+          <select name="variable">
             <option value="">{gettext("— Not wired —")}</option>
             <optgroup label={gettext("Variables")}>
               <option
@@ -1192,6 +1194,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
                 else: gettext("Custom text…")}
             </option>
           </select>
+          </label>
         </form>
 
         <%= if @is_custom do %>
