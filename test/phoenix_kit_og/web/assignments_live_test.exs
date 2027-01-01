@@ -18,6 +18,9 @@ defmodule PhoenixKitOG.Web.AssignmentsLiveTest do
   @group_a "0197a5b3-aaaa-7000-8000-00000000000a"
   @group_b "0197a5b3-bbbb-7000-8000-00000000000b"
 
+  # Inside the dialog: it is in the browser's top layer, over the page's flash.
+  @save_error "#og-assign-modal #og-assign-save-error[role=alert]"
+
   setup do
     Publishing.put_groups([
       %{"uuid" => @group_a, "slug" => "alpha", "name" => "Alpha"},
@@ -157,6 +160,53 @@ defmodule PhoenixKitOG.Web.AssignmentsLiveTest do
     end
   end
 
+  # The dialog's close guard hears only what is typed into it. A picked media
+  # file arrives from the server, so the server has to say there is a change.
+  describe "unsaved changes" do
+    @unsaved ~s(#og-assign-modal[data-unsaved="true"])
+
+    test "a dialog just opened has none, new or edit", %{conn: conn} do
+      template = create_template("Clean", slotted_scene())
+
+      {:ok, a} =
+        Assignments.create("publishing", "default", nil, template.uuid, %{"Title" => "site_name"})
+
+      view = mount_page(conn)
+
+      render_click(view, "open_new")
+      refute has_element?(view, @unsaved)
+
+      render_click(view, "cancel_edit")
+      render_click(view, "open_edit", %{"id" => a.uuid})
+      refute has_element?(view, @unsaved)
+    end
+
+    test "a picked media file counts, until the dialog closes", %{conn: conn} do
+      create_template("Picked", slotted_scene())
+      view = mount_page(conn)
+      render_click(view, "open_new")
+      render_click(view, "open_slot_media_picker", %{"slot" => "Hero"})
+      send(view.pid, {:media_selected, [Ecto.UUID.generate()]})
+      assert has_element?(view, @unsaved)
+
+      render_click(view, "cancel_edit")
+      refute has_element?(view, @unsaved)
+    end
+
+    test "a change taken back does not count", %{conn: conn} do
+      create_template("Undone", slotted_scene())
+      view = mount_page(conn)
+      render_click(view, "open_new")
+      wire = ~s(form[id="og-wire-slot-form-Title"])
+
+      view |> form(wire, %{"variable" => "site_name"}) |> render_change()
+      assert has_element?(view, @unsaved)
+
+      view |> form(wire, %{"variable" => ""}) |> render_change()
+      refute has_element?(view, @unsaved)
+    end
+  end
+
   describe "saving a new assignment" do
     test "creates it with its slot mapping in one activity row against the actor", %{conn: conn} do
       scope = fake_scope()
@@ -190,8 +240,28 @@ defmodule PhoenixKitOG.Web.AssignmentsLiveTest do
       render_click(view, "open_new")
       view |> form("#og-assign-scope-form", %{"scope" => "group"}) |> render_change()
 
-      assert render_click(view, "save_edit") =~ "Pick a publishing group."
+      render_click(view, "save_edit")
+      assert has_element?(view, @save_error, "Pick a publishing group.")
       assert Assignments.list_for_module("publishing") == []
+
+      # Answering it clears it.
+      view |> form("#og-assign-group-form", %{"group_uuid" => @group_a}) |> render_change()
+      refute has_element?(view, "#og-assign-save-error")
+    end
+
+    test "a template is needed, and the error is gone when the dialog is reopened",
+         %{conn: conn} do
+      create_template("Needs Template")
+      view = mount_page(conn)
+      render_click(view, "open_new")
+      view |> form("#og-assign-template-form", %{"template_uuid" => ""}) |> render_change()
+
+      render_click(view, "save_edit")
+      assert has_element?(view, @save_error)
+
+      render_click(view, "cancel_edit")
+      render_click(view, "open_new")
+      refute has_element?(view, "#og-assign-save-error")
     end
 
     test "a scope that already has one is refused, with a pointer to its Edit", %{conn: conn} do
@@ -215,8 +285,13 @@ defmodule PhoenixKitOG.Web.AssignmentsLiveTest do
       assert has_element?(view, ~s(button[phx-click="save_edit"][disabled]))
 
       # The disabled button is not the control: the event is refused too.
-      html = render_click(view, "save_edit")
-      assert html =~ "This scope already has an assignment. Edit that one instead."
+      render_click(view, "save_edit")
+
+      assert has_element?(
+               view,
+               @save_error,
+               "This scope already has an assignment. Edit that one instead."
+             )
 
       assert assignment("group", @group_a).template_uuid == existing_template.uuid
       assert ActivityRows.rows("assignment.updated") == []

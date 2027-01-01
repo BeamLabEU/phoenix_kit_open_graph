@@ -5,8 +5,8 @@ defmodule PhoenixKitOG.CorePinConformanceTest do
   Guards the `:phoenix_kit` requirement against being re-narrowed to a single
   core MINOR, and against a local path override reaching a commit.
 
-  The trap is the three-segment form: `~> 3.14.1` expands to
-  `>= 3.14.1 and < 3.15.0`, so no 3.15 or later core satisfies it. The breakage
+  The trap is the three-segment form: `~> 3.15.0` expands to
+  `>= 3.15.0 and < 3.16.0`, so no 3.16 or later core satisfies it. The breakage
   lands on CONSUMERS, never here — a host depending on both this module and a
   newer core minor gets an unsolvable dependency set and `mix deps.get` fails
   outright, with no degraded mode. Nothing else in this repo's own test run
@@ -35,7 +35,7 @@ defmodule PhoenixKitOG.CorePinConformanceTest do
     "4.0.0"
   ]
 
-  test "the :phoenix_kit requirement admits every core >= 3.15.0 minor and nothing else" do
+  test "the :phoenix_kit requirement admits every core 3.x from 3.15.0 and nothing else" do
     requirement = core_requirement()
 
     assert match?({:ok, _parsed}, Version.parse_requirement(requirement)),

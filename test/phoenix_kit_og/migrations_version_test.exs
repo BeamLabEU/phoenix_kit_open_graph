@@ -7,6 +7,7 @@ defmodule PhoenixKitOG.MigrationsVersionTest do
   """
   use PhoenixKitOG.DataCase, async: false
 
+  alias PhoenixKit.Migrations.ModuleChain.UnreadableError
   alias PhoenixKitOG.Migrations, as: Chain
   alias PhoenixKitOG.Test.Repo, as: VersionRepo
 
@@ -50,6 +51,17 @@ defmodule PhoenixKitOG.MigrationsVersionTest do
 
   test "the test database's own install reads the current version" do
     assert Chain.migrated_version_runtime() == Chain.current_version()
+  end
+
+  # 0 means "not installed", and the updater answers it with a migration.
+  test "a catalog that cannot be read raises instead of reading 0" do
+    VersionRepo.transaction(fn ->
+      # A failed statement aborts the transaction, and the read with it.
+      assert {:error, _} = VersionRepo.query("SELECT 1/0")
+
+      assert_raise UnreadableError, fn -> Chain.migrated_version_runtime(prefix: "public") end
+      VersionRepo.rollback(:done)
+    end)
   end
 
   test "an invalid prefix raises instead of reading 0" do

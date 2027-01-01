@@ -85,8 +85,8 @@ defmodule PhoenixKitOG.MixProject do
     [
       # Floor 3.15.0, ceiling open through every core 3.x (see
       # test/core_pin_conformance_test.exs).
-      # 3.15.0 is the first core with `PhoenixKit.Migrations.ModuleChain`, the shared
-      # migration-version reader `PhoenixKit<Module>.Migrations` goes through.
+      # 3.15.0 is the first core with `PhoenixKit.Migrations.ModuleChain`, the
+      # shared version reader `PhoenixKitOG.Migrations` goes through.
       pk_dep(:phoenix_kit, ">= 3.15.0 and < 4.0.0"),
       {:phoenix_live_view, "~> 1.1"},
       {:ecto_sql, "~> 3.13"},

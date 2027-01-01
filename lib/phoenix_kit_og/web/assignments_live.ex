@@ -52,6 +52,8 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
      |> assign(:consumer, @consumer)
      |> assign(:editing_id, nil)
      |> assign(:edit_state, blank_edit_state())
+     |> assign(:opened_state, blank_edit_state())
+     |> assign(:save_error, nil)
      |> assign(:slot_errors, MapSet.new())
      |> assign(:show_media_selector, false)
      |> assign(:media_selection_mode, :single)
@@ -95,7 +97,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
     {:noreply,
      socket
      |> assign(:editing_id, "new")
-     |> assign(:edit_state, edit_state)
+     |> open_edit_state(edit_state)
      |> assign(:slot_errors, MapSet.new())
      |> auto_pick_preview_source(nil)
      |> refresh_preview()}
@@ -117,7 +119,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
         {:noreply,
          socket
          |> assign(:editing_id, id)
-         |> assign(:edit_state, edit_state)
+         |> open_edit_state(edit_state)
          |> assign(:slot_errors, MapSet.new())
          |> auto_pick_preview_source(a.scope_uuid)
          |> refresh_preview()}
@@ -149,7 +151,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
         |> Map.put(:scope, scope)
         |> Map.put(:group_uuid, nil)
 
-      {:noreply, socket |> assign(:edit_state, edit_state) |> refresh_preview()}
+      {:noreply, socket |> put_edit_state(edit_state) |> refresh_preview()}
     else
       {:noreply, socket}
     end
@@ -160,7 +162,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
   def handle_event("edit_change_group", %{"group_uuid" => uuid}, socket) do
     if socket.assigns.editing_id == "new" do
       edit_state = Map.put(socket.assigns.edit_state, :group_uuid, normalize(uuid))
-      {:noreply, socket |> assign(:edit_state, edit_state) |> refresh_preview()}
+      {:noreply, socket |> put_edit_state(edit_state) |> refresh_preview()}
     else
       {:noreply, socket}
     end
@@ -168,7 +170,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
 
   def handle_event("edit_change_template", %{"template_uuid" => uuid}, socket) do
     edit_state = Map.put(socket.assigns.edit_state, :template_uuid, normalize(uuid))
-    {:noreply, socket |> assign(:edit_state, edit_state) |> refresh_preview()}
+    {:noreply, socket |> put_edit_state(edit_state) |> refresh_preview()}
   end
 
   # `variable` is the raw dropdown value:
@@ -186,7 +188,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
 
     mapping = put_or_delete(socket.assigns.edit_state.slot_mapping || %{}, slot, stored)
     edit_state = Map.put(socket.assigns.edit_state, :slot_mapping, mapping)
-    {:noreply, socket |> assign(:edit_state, edit_state) |> refresh_preview()}
+    {:noreply, socket |> put_edit_state(edit_state) |> refresh_preview()}
   end
 
   # Custom text entry — updates the `custom:...` payload as the user
@@ -206,7 +208,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
 
       {:noreply,
        socket
-       |> assign(:edit_state, edit_state)
+       |> put_edit_state(edit_state)
        |> assign(:slot_errors, MapSet.delete(socket.assigns.slot_errors, slot))
        |> refresh_preview()}
     end
@@ -247,7 +249,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
 
     {:noreply,
      socket
-     |> assign(:edit_state, edit_state)
+     |> put_edit_state(edit_state)
      |> assign(:slot_errors, MapSet.delete(socket.assigns.slot_errors, slot))
      |> refresh_preview()}
   end
@@ -261,10 +263,10 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
 
     cond do
       is_nil(st.template_uuid) ->
-        {:noreply, put_flash(socket, :error, Errors.message(:template_missing))}
+        {:noreply, assign(socket, :save_error, Errors.message(:template_missing))}
 
       st.scope == "group" and is_nil(st.group_uuid) ->
-        {:noreply, put_flash(socket, :error, Errors.message(:group_missing))}
+        {:noreply, assign(socket, :save_error, Errors.message(:group_missing))}
 
       true ->
         do_save(socket, st)
@@ -311,7 +313,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
 
       {:noreply,
        socket
-       |> assign(:edit_state, edit_state)
+       |> put_edit_state(edit_state)
        |> close_media_picker()
        |> refresh_preview()}
     else
@@ -348,7 +350,7 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
         |> saved(socket)
 
       _existing ->
-        {:noreply, socket |> put_flash(:error, scope_taken_message()) |> load()}
+        {:noreply, socket |> assign(:save_error, scope_taken_message()) |> load()}
     end
   end
 
@@ -390,12 +392,25 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
          |> load()}
 
       Keyword.has_key?(errors, :scope_uuid) or Keyword.has_key?(errors, :scope_type) ->
-        {:noreply, socket |> put_flash(:error, scope_taken_message()) |> load()}
+        {:noreply, socket |> assign(:save_error, scope_taken_message()) |> load()}
 
       true ->
         {:noreply,
-         socket |> put_flash(:error, gettext("Could not save the assignment.")) |> load()}
+         socket |> assign(:save_error, gettext("Could not save the assignment.")) |> load()}
     end
+  end
+
+  # The state the dialog opens with. `opened_state` is kept beside it so the
+  # dialog can tell whether anything changed since.
+  defp open_edit_state(socket, edit_state) do
+    socket
+    |> put_edit_state(edit_state)
+    |> assign(:opened_state, edit_state)
+  end
+
+  # A change to the form answers the last refused save, so its error goes.
+  defp put_edit_state(socket, edit_state) do
+    assign(socket, edit_state: edit_state, save_error: nil)
   end
 
   defp scope_taken_message,
@@ -684,6 +699,8 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
         show={@editing_id != nil}
         is_new={@editing_id == "new"}
         state={@edit_state}
+        unsaved={@editing_id != nil and @edit_state != @opened_state}
+        save_error={@save_error}
         conflict={scope_conflict(@editing_id, @edit_state, @assignments)}
         slot_errors={@slot_errors}
         templates={@templates}
@@ -803,6 +820,8 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
   attr(:show, :boolean, required: true)
   attr(:is_new, :boolean, required: true)
   attr(:state, :map, required: true)
+  attr(:unsaved, :boolean, default: false)
+  attr(:save_error, :string, default: nil)
   attr(:conflict, :map, default: nil)
   attr(:slot_errors, :any, default: nil)
   attr(:templates, :list, required: true)
@@ -837,154 +856,166 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
       keep_in_dom
       max_width="3xl"
       max_height="80vh"
+      unsaved={@unsaved}
+      actions_class="flex-wrap items-center"
     >
-        <div class="flex items-start justify-between mb-3">
-          <div>
-            <h3 id="og-assign-modal-title" class="font-bold text-lg">
-              {if @is_new, do: gettext("Assign template for…"), else: gettext("Edit assignment")}
-            </h3>
-            <p class="text-xs text-base-content/60 mt-0.5">
-              {gettext(
-                "Pick what this assignment applies to, choose a template, and wire its slots — save when you're done."
-              )}
-            </p>
-          </div>
+      <div class="flex items-start justify-between mb-3">
+        <div>
+          <h3 id="og-assign-modal-title" class="font-bold text-lg">
+            {if @is_new, do: gettext("Assign template for…"), else: gettext("Edit assignment")}
+          </h3>
+          <p class="text-xs text-base-content/60 mt-0.5">
+            {gettext(
+              "Pick what this assignment applies to, choose a template, and wire its slots — save when you're done."
+            )}
+          </p>
+        </div>
+        <button
+          type="button"
+          phx-click="cancel_edit"
+          class="btn btn-sm btn-circle btn-ghost"
+          aria-label={Gettext.gettext(PhoenixKitWeb.Gettext, "Close")}
+        >
+          <.icon name="hero-x-mark" class="w-4 h-4" />
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="label py-0.5">
+            <span class="fieldset-legend text-xs font-medium">{gettext("Applies to")}</span>
+          </label>
+          <form
+            id="og-assign-scope-form"
+            phx-change="edit_change_scope"
+            phx-submit="edit_change_scope"
+          >
+            <.select
+              name="scope"
+              value={@state.scope}
+              options={[
+                {gettext("Whole Publishing module (default)"), "default"},
+                {gettext("A specific Publishing group"), "group"}
+              ]}
+              class="select-sm"
+              disabled={not @is_new}
+            />
+          </form>
+          <p :if={not @is_new} class="text-xs text-base-content/50 mt-1">
+            {gettext(
+              "An assignment keeps the scope it was created for. To move it, remove it and assign the template again."
+            )}
+          </p>
+        </div>
+
+        <div :if={@state.scope == "group"}>
+          <label class="label py-0.5">
+            <span class="fieldset-legend text-xs font-medium">{gettext("Group")}</span>
+          </label>
+          <form
+            id="og-assign-group-form"
+            phx-change="edit_change_group"
+            phx-submit="edit_change_group"
+          >
+            <.select
+              name="group_uuid"
+              value={@state.group_uuid}
+              prompt={gettext("— pick a group —")}
+              options={Enum.map(@groups, &{&1["name"] || &1["slug"], &1["uuid"]})}
+              class="select-sm"
+              disabled={not @is_new}
+            />
+          </form>
+          <p :if={@groups == []} class="text-xs text-warning mt-1">
+            {gettext("No active publishing groups found.")}
+          </p>
+        </div>
+
+        <div
+          :if={@conflict}
+          id="og-assign-scope-conflict"
+          class="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-xs space-y-2"
+        >
+          <p>
+            {gettext(
+              "This scope already has an assignment (template “%{name}”). Saving here would replace it, so it is not allowed — edit the existing assignment instead.",
+              name: (@conflict.template && @conflict.template.name) || gettext("(none)")
+            )}
+          </p>
           <button
             type="button"
-            phx-click="cancel_edit"
-            class="btn btn-sm btn-circle btn-ghost"
-            aria-label={Gettext.gettext(PhoenixKitWeb.Gettext, "Close")}
+            phx-click="open_edit"
+            phx-value-id={@conflict.uuid}
+            class="btn btn-outline btn-xs"
           >
-            <.icon name="hero-x-mark" class="w-4 h-4" />
+            <.icon name="hero-pencil-square" class="w-3 h-3 mr-1" />
+            {gettext("Edit the existing assignment")}
           </button>
         </div>
 
-        <div class="space-y-3">
-          <div>
-            <label class="label py-0.5">
-              <span class="fieldset-legend text-xs font-medium">{gettext("Applies to")}</span>
-            </label>
-            <form
-              id="og-assign-scope-form"
-              phx-change="edit_change_scope"
-              phx-submit="edit_change_scope"
-            >
-              <.select
-                name="scope"
-                value={@state.scope}
-                options={[
-                  {gettext("Whole Publishing module (default)"), "default"},
-                  {gettext("A specific Publishing group"), "group"}
-                ]}
-                class="select-sm"
-                disabled={not @is_new}
-              />
-            </form>
-            <p :if={not @is_new} class="text-xs text-base-content/50 mt-1">
-              {gettext(
-                "An assignment keeps the scope it was created for. To move it, remove it and assign the template again."
-              )}
-            </p>
-          </div>
-
-          <div :if={@state.scope == "group"}>
-            <label class="label py-0.5">
-              <span class="fieldset-legend text-xs font-medium">{gettext("Group")}</span>
-            </label>
-            <form
-              id="og-assign-group-form"
-              phx-change="edit_change_group"
-              phx-submit="edit_change_group"
-            >
-              <.select
-                name="group_uuid"
-                value={@state.group_uuid}
-                prompt={gettext("— pick a group —")}
-                options={Enum.map(@groups, &{&1["name"] || &1["slug"], &1["uuid"]})}
-                class="select-sm"
-                disabled={not @is_new}
-              />
-            </form>
-            <p :if={@groups == []} class="text-xs text-warning mt-1">
-              {gettext("No active publishing groups found.")}
-            </p>
-          </div>
-
-          <div
-            :if={@conflict}
-            id="og-assign-scope-conflict"
-            class="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-xs space-y-2"
+        <div>
+          <label class="label py-0.5">
+            <span class="fieldset-legend text-xs font-medium">{gettext("Template")}</span>
+          </label>
+          <form
+            id="og-assign-template-form"
+            phx-change="edit_change_template"
+            phx-submit="edit_change_template"
           >
-            <p>
-              {gettext(
-                "This scope already has an assignment (template “%{name}”). Saving here would replace it, so it is not allowed — edit the existing assignment instead.",
-                name: (@conflict.template && @conflict.template.name) || gettext("(none)")
-              )}
-            </p>
-            <button
-              type="button"
-              phx-click="open_edit"
-              phx-value-id={@conflict.uuid}
-              class="btn btn-outline btn-xs"
-            >
-              <.icon name="hero-pencil-square" class="w-3 h-3 mr-1" />
-              {gettext("Edit the existing assignment")}
-            </button>
-          </div>
-
-          <div>
-            <label class="label py-0.5">
-              <span class="fieldset-legend text-xs font-medium">{gettext("Template")}</span>
-            </label>
-            <form
-              id="og-assign-template-form"
-              phx-change="edit_change_template"
-              phx-submit="edit_change_template"
-            >
-              <.select
-                name="template_uuid"
-                value={@state.template_uuid}
-                prompt={gettext("— pick a template —")}
-                options={Enum.map(@templates, &{&1.name, &1.uuid})}
-                class="select-sm"
-              />
-            </form>
-          </div>
-
-          <.modal_slot_wiring
-            :if={@selected_template}
-            slots={@slots}
-            slot_mapping={@state.slot_mapping || %{}}
-            slot_errors={@slot_errors}
-            variables={@module_variables}
-          />
-
-          <.preview_panel
-            :if={@selected_template}
-            url={@preview_url}
-            error={@preview_error}
-            loading={@preview_loading}
-            groups={@groups}
-            group_slug={@preview_group_slug}
-            posts={@preview_posts}
-            post_uuid={@preview_post_uuid}
-          />
+            <.select
+              name="template_uuid"
+              value={@state.template_uuid}
+              prompt={gettext("— pick a template —")}
+              options={Enum.map(@templates, &{&1.name, &1.uuid})}
+              class="select-sm"
+            />
+          </form>
         </div>
 
-        <div class="modal-action">
-          <button type="button" phx-click="cancel_edit" class="btn btn-ghost btn-sm">
-            {gettext("Cancel")}
-          </button>
-          <button
-            type="button"
-            phx-click="save_edit"
-            phx-disable-with={gettext("Saving…")}
-            class="btn btn-primary btn-sm"
-            disabled={@conflict != nil}
-          >
-            {if @is_new, do: gettext("Create assignment"), else: gettext("Save")}
-          </button>
-        </div>
+        <.modal_slot_wiring
+          :if={@selected_template}
+          slots={@slots}
+          slot_mapping={@state.slot_mapping || %{}}
+          slot_errors={@slot_errors}
+          variables={@module_variables}
+        />
+
+        <.preview_panel
+          :if={@selected_template}
+          url={@preview_url}
+          error={@preview_error}
+          loading={@preview_loading}
+          groups={@groups}
+          group_slug={@preview_group_slug}
+          posts={@preview_posts}
+          post_uuid={@preview_post_uuid}
+        />
+      </div>
+
+      <:actions>
+        <%!-- Said here, not in a flash: the dialog is in the browser's top
+             layer, which paints over the page's flash. --%>
+        <p
+          :if={@save_error}
+          id="og-assign-save-error"
+          role="alert"
+          class="mr-auto text-sm text-error"
+        >
+          {@save_error}
+        </p>
+        <button type="button" phx-click="cancel_edit" class="btn btn-ghost btn-sm">
+          {gettext("Cancel")}
+        </button>
+        <button
+          type="button"
+          phx-click="save_edit"
+          phx-disable-with={gettext("Saving…")}
+          class="btn btn-primary btn-sm"
+          disabled={@conflict != nil}
+        >
+          {if @is_new, do: gettext("Create assignment"), else: gettext("Save")}
+        </button>
+      </:actions>
     </.modal>
     """
   end
@@ -1040,23 +1071,20 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
             </span>
           </label>
           <label class="select select-xs w-full">
-          <select
-            name="post_uuid"
-            disabled={@posts == []}
-          >
-            <%= if @posts == [] do %>
-              <option value="">{gettext("— no posts in group —")}</option>
-            <% else %>
-              <option value="">{gettext("— pick a post —")}</option>
-              <option
-                :for={p <- @posts}
-                value={p[:uuid]}
-                selected={@post_uuid == p[:uuid]}
-              >
-                {post_option_label(p)}
-              </option>
-            <% end %>
-          </select>
+            <select name="post_uuid" disabled={@posts == []}>
+              <%= if @posts == [] do %>
+                <option value="">{gettext("— no posts in group —")}</option>
+              <% else %>
+                <option value="">{gettext("— pick a post —")}</option>
+                <option
+                  :for={p <- @posts}
+                  value={p[:uuid]}
+                  selected={@post_uuid == p[:uuid]}
+                >
+                  {post_option_label(p)}
+                </option>
+              <% end %>
+            </select>
           </label>
         </form>
       </div>
@@ -1177,23 +1205,23 @@ defmodule PhoenixKitOG.Web.AssignmentsLive do
         >
           <input type="hidden" name="slot" value={@slot.name} />
           <label class="select select-sm w-full">
-          <select name="variable">
-            <option value="">{gettext("— Not wired —")}</option>
-            <optgroup label={gettext("Variables")}>
-              <option
-                :for={v <- @variables}
-                value={v.name}
-                selected={@dropdown_value == v.name}
-              >
-                {PhoenixKitOG.Variables.global_label(v.name) || v.label}
+            <select name="variable">
+              <option value="">{gettext("— Not wired —")}</option>
+              <optgroup label={gettext("Variables")}>
+                <option
+                  :for={v <- @variables}
+                  value={v.name}
+                  selected={@dropdown_value == v.name}
+                >
+                  {PhoenixKitOG.Variables.global_label(v.name) || v.label}
+                </option>
+              </optgroup>
+              <option value="__custom__" selected={@is_custom}>
+                {if @slot.type == :image,
+                  do: gettext("Custom (pick a media file)"),
+                  else: gettext("Custom text…")}
               </option>
-            </optgroup>
-            <option value="__custom__" selected={@is_custom}>
-              {if @slot.type == :image,
-                do: gettext("Custom (pick a media file)"),
-                else: gettext("Custom text…")}
-            </option>
-          </select>
+            </select>
           </label>
         </form>
 

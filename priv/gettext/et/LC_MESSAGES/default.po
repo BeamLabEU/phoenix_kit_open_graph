@@ -11,23 +11,23 @@ msgstr ""
 "Language: et\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1102
+#: lib/phoenix_kit_og/web/assignments_live.ex:1130
 #, elixir-autogen, elixir-format
 msgid "(draft)"
 msgstr "(mustand)"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:765
-#: lib/phoenix_kit_og/web/assignments_live.ex:921
+#: lib/phoenix_kit_og/web/assignments_live.ex:782
+#: lib/phoenix_kit_og/web/assignments_live.ex:942
 #, elixir-autogen, elixir-format
 msgid "(none)"
 msgstr "(puudub)"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:617
+#: lib/phoenix_kit_og/web/assignments_live.ex:632
 #, elixir-autogen, elixir-format
 msgid "(untitled)"
 msgstr "(pealkirjata)"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:877
+#: lib/phoenix_kit_og/web/assignments_live.ex:898
 #, elixir-autogen, elixir-format
 msgid "A specific Publishing group"
 msgstr "Kindel Publishingu grupp"
@@ -47,27 +47,27 @@ msgstr "Joonda"
 msgid "An {{ImageN}} slot to wire later."
 msgstr "{{ImageN}} pesa, mille saab hiljem siduda."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:865
+#: lib/phoenix_kit_og/web/assignments_live.ex:886
 #, elixir-autogen, elixir-format
 msgid "Applies to"
 msgstr "Kehtib"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:667
+#: lib/phoenix_kit_og/web/assignments_live.ex:682
 #, elixir-autogen, elixir-format
 msgid "Assign template"
 msgstr "Määra mall"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:844
+#: lib/phoenix_kit_og/web/assignments_live.ex:865
 #, elixir-autogen, elixir-format
 msgid "Assign template for…"
 msgstr "Määra mall…"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:286
+#: lib/phoenix_kit_og/web/assignments_live.ex:288
 #, elixir-autogen, elixir-format
 msgid "Assignment removed."
 msgstr "Määrang eemaldatud."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:375
+#: lib/phoenix_kit_og/web/assignments_live.ex:377
 #, elixir-autogen, elixir-format
 msgid "Assignment saved."
 msgstr "Määrang salvestatud."
@@ -82,7 +82,7 @@ msgstr "Taust"
 msgid "Bring to front"
 msgstr "Too ette"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:976
+#: lib/phoenix_kit_og/web/assignments_live.ex:1007
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Tühista"
@@ -102,7 +102,7 @@ msgstr "Muuda"
 msgid "Changes autosave 800ms after each edit. Ctrl+S saves immediately."
 msgstr "Muudatused salvestatakse automaatselt 800 ms pärast iga muudatust. Ctrl+S salvestab kohe."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1271
+#: lib/phoenix_kit_og/web/assignments_live.ex:1299
 #, elixir-autogen, elixir-format
 msgid "Choose"
 msgstr "Vali"
@@ -112,12 +112,12 @@ msgstr "Vali"
 msgid "Choose image"
 msgstr "Vali pilt"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1279
+#: lib/phoenix_kit_og/web/assignments_live.ex:1307
 #, elixir-autogen, elixir-format
 msgid "Clear"
 msgstr "Tühjenda"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:728
+#: lib/phoenix_kit_og/web/assignments_live.ex:745
 #, elixir-autogen, elixir-format
 msgid "Click \"Assign template\" above to link a template to the module or a group."
 msgstr "Malli sidumiseks mooduli või grupiga klõpsake ülal nuppu „Määra mall“."
@@ -150,7 +150,7 @@ msgstr "Nurga raadius"
 msgid "Could not delete template."
 msgstr "Malli ei õnnestunud kustutada."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:291
+#: lib/phoenix_kit_og/web/assignments_live.ex:293
 #, elixir-autogen, elixir-format
 msgid "Could not remove the assignment."
 msgstr "Määrangut ei õnnestunud eemaldada."
@@ -160,12 +160,12 @@ msgstr "Määrangut ei õnnestunud eemaldada."
 msgid "Could not rename template."
 msgstr "Malli ei õnnestunud ümber nimetada."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:673
+#: lib/phoenix_kit_og/web/assignments_live.ex:688
 #, elixir-autogen, elixir-format
 msgid "Create a template first on the"
 msgstr "Looge esmalt mall lehel"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:985
+#: lib/phoenix_kit_og/web/assignments_live.ex:1016
 #, elixir-autogen, elixir-format
 msgid "Create assignment"
 msgstr "Loo määrang"
@@ -180,7 +180,7 @@ msgstr "Praegune keel"
 msgid "Current page URL"
 msgstr "Praeguse lehe URL"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1194
+#: lib/phoenix_kit_og/web/assignments_live.ex:1222
 #, elixir-autogen, elixir-format
 msgid "Custom text…"
 msgstr "Kohandatud tekst…"
@@ -205,18 +205,18 @@ msgstr "Kustutamine…"
 msgid "Designs used to compose OG share images. Assignments page binds each template to a module, group, or post."
 msgstr "Kujundused, millest koostatakse OG jagamispildid. Määrangute lehel seotakse iga mall mooduli, grupi või postitusega."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:781
+#: lib/phoenix_kit_og/web/assignments_live.ex:798
 #: lib/phoenix_kit_og/web/editor_live.ex:540
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "Muuda"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:844
+#: lib/phoenix_kit_og/web/assignments_live.ex:865
 #, elixir-autogen, elixir-format
 msgid "Edit assignment"
 msgstr "Muuda määrangut"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:655
+#: lib/phoenix_kit_og/web/assignments_live.ex:670
 #, elixir-autogen, elixir-format
 msgid "Every template binding is listed below. Most-specific wins — a per-group assignment overrides the module default."
 msgstr "Allpool on kõik mallide seosed. Võidab kõige täpsem — grupi määrang alistab mooduli vaikimisi määrangu."
@@ -250,15 +250,15 @@ msgstr "Seda OG-pilti kandva lehe täielik URL"
 msgid "Go to assignments →"
 msgstr "Ava määrangud →"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:892
-#: lib/phoenix_kit_og/web/assignments_live.ex:1020
+#: lib/phoenix_kit_og/web/assignments_live.ex:913
+#: lib/phoenix_kit_og/web/assignments_live.ex:1051
 #, elixir-autogen, elixir-format
 msgid "Group"
 msgstr "Grupp"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1303
-#: lib/phoenix_kit_og/web/assignments_live.ex:1306
-#: lib/phoenix_kit_og/web/assignments_live.ex:1309
+#: lib/phoenix_kit_og/web/assignments_live.ex:1331
+#: lib/phoenix_kit_og/web/assignments_live.ex:1334
+#: lib/phoenix_kit_og/web/assignments_live.ex:1337
 #, elixir-autogen, elixir-format
 msgid "Group: %{name}"
 msgstr "Grupp: %{name}"
@@ -299,7 +299,7 @@ msgstr "JavaScript on keelatud — mallide redaktor vajab seda lohistamiseks, su
 msgid "Left"
 msgstr "Vasak"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1215
+#: lib/phoenix_kit_og/web/assignments_live.ex:1243
 #, elixir-autogen, elixir-format
 msgid "Literal text (or {{name}} / [[name]])"
 msgstr "Sõnasõnaline tekst (või {{name}} / [[name]])"
@@ -310,12 +310,12 @@ msgstr "Sõnasõnaline tekst (või {{name}} / [[name]])"
 msgid "New template"
 msgstr "Uus mall"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:909
+#: lib/phoenix_kit_og/web/assignments_live.ex:930
 #, elixir-autogen, elixir-format
 msgid "No active publishing groups found."
 msgstr "Aktiivseid Publishingu gruppe ei leitud."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:726
+#: lib/phoenix_kit_og/web/assignments_live.ex:743
 #, elixir-autogen, elixir-format
 msgid "No assignments yet."
 msgstr "Määranguid veel pole."
@@ -330,12 +330,12 @@ msgstr "Malle veel pole. Visuaalne redaktor on tulekul — seni saate integratsi
 msgid "Not found."
 msgstr "Ei leitud."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1077
+#: lib/phoenix_kit_og/web/assignments_live.ex:1105
 #, elixir-autogen, elixir-format
 msgid "OG preview"
 msgstr "OG eelvaade"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:653
+#: lib/phoenix_kit_og/web/assignments_live.ex:668
 #, elixir-autogen, elixir-format
 msgid "OpenGraph assignments"
 msgstr "OpenGraphi määrangud"
@@ -350,7 +350,7 @@ msgstr "OpenGraphi mallid"
 msgid "Pick a publishing group."
 msgstr "Valige Publishingu grupp."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1008
+#: lib/phoenix_kit_og/web/assignments_live.ex:1039
 #, elixir-autogen, elixir-format
 msgid "Pick a real post to preview against its data."
 msgstr "Valige päris postitus, et näha eelvaadet selle andmetega."
@@ -360,22 +360,22 @@ msgstr "Valige päris postitus, et näha eelvaadet selle andmetega."
 msgid "Pick a template first."
 msgstr "Valige esmalt mall."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:847
+#: lib/phoenix_kit_og/web/assignments_live.ex:868
 #, elixir-autogen, elixir-format
 msgid "Pick what this assignment applies to, choose a template, and wire its slots — save when you're done."
 msgstr "Valige, millele see määrang kehtib, valige mall ja siduge selle pesad — salvestage, kui olete valmis."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1039
+#: lib/phoenix_kit_og/web/assignments_live.ex:1070
 #, elixir-autogen, elixir-format
 msgid "Post"
 msgstr "Postitus"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1005
+#: lib/phoenix_kit_og/web/assignments_live.ex:1036
 #, elixir-autogen, elixir-format
 msgid "Preview"
 msgstr "Eelvaade"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1088
+#: lib/phoenix_kit_og/web/assignments_live.ex:1116
 #, elixir-autogen, elixir-format
 msgid "Preview appears once a template is selected."
 msgstr "Eelvaade ilmub, kui mall on valitud."
@@ -397,24 +397,24 @@ msgstr "Eelvaate renderdamiseks on vaja resvg NIF-i — kontrollige, et sõltuvu
 msgid "Rectangle"
 msgstr "Ristkülik"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:790
+#: lib/phoenix_kit_og/web/assignments_live.ex:807
 #: lib/phoenix_kit_og/web/editor_live/template.ex:989
 #: lib/phoenix_kit_og/web/editor_live/template.ex:1322
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr "Eemalda"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:788
+#: lib/phoenix_kit_og/web/assignments_live.ex:805
 #, elixir-autogen, elixir-format
 msgid "Remove this assignment?"
 msgstr "Kas eemaldada see määrang?"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:787
+#: lib/phoenix_kit_og/web/assignments_live.ex:804
 #, elixir-autogen, elixir-format
 msgid "Removing…"
 msgstr "Eemaldamine…"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1068
+#: lib/phoenix_kit_og/web/assignments_live.ex:1096
 #, elixir-autogen, elixir-format
 msgid "Rendering…"
 msgstr "Renderdamine…"
@@ -430,7 +430,7 @@ msgstr "Parem"
 msgid "Sample Post Title"
 msgstr "Näidispostituse pealkiri"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:985
+#: lib/phoenix_kit_og/web/assignments_live.ex:1016
 #: lib/phoenix_kit_og/web/editor_live/template.ex:289
 #, elixir-autogen, elixir-format
 msgid "Save"
@@ -451,7 +451,7 @@ msgstr "Salvestamine ebaõnnestus — proovige uuesti."
 msgid "Saved"
 msgstr "Salvestatud"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:981
+#: lib/phoenix_kit_og/web/assignments_live.ex:1012
 #: lib/phoenix_kit_og/web/editor_live/template.ex:286
 #, elixir-autogen, elixir-format
 msgid "Saving…"
@@ -508,18 +508,18 @@ msgstr "Staatiline pilt"
 msgid "Static text"
 msgstr "Staatiline tekst"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:937
+#: lib/phoenix_kit_og/web/assignments_live.ex:958
 #: lib/phoenix_kit_og/web/editor_live/template.ex:501
 #, elixir-autogen, elixir-format
 msgid "Template"
 msgstr "Mall"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:764
+#: lib/phoenix_kit_og/web/assignments_live.ex:781
 #, elixir-autogen, elixir-format
 msgid "Template:"
 msgstr "Mall:"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:675
+#: lib/phoenix_kit_og/web/assignments_live.ex:690
 #, elixir-autogen, elixir-format
 msgid "Templates"
 msgstr "Mallid"
@@ -546,7 +546,7 @@ msgstr "Tekstimuutuja"
 msgid "This is a sample post description — the way readers will see the intro before they click through."
 msgstr "See on näidispostituse kirjeldus — nii näevad lugejad sissejuhatust enne klõpsamist."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1123
+#: lib/phoenix_kit_og/web/assignments_live.ex:1151
 #, elixir-autogen, elixir-format
 msgid "This template has no {{slots}} — nothing to wire."
 msgstr "Sellel mallil pole {{slots}} — pole midagi siduda."
@@ -572,13 +572,13 @@ msgstr "Muutuja"
 msgid "Variable name"
 msgstr "Muutuja nimi"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1182
+#: lib/phoenix_kit_og/web/assignments_live.ex:1210
 #, elixir-autogen, elixir-format
 msgid "Variables"
 msgstr "Muutujad"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:876
-#: lib/phoenix_kit_og/web/assignments_live.ex:1298
+#: lib/phoenix_kit_og/web/assignments_live.ex:897
+#: lib/phoenix_kit_og/web/assignments_live.ex:1326
 #, elixir-autogen, elixir-format
 msgid "Whole Publishing module (default)"
 msgstr "Kogu Publishingu moodul (vaikimisi)"
@@ -588,12 +588,12 @@ msgstr "Kogu Publishingu moodul (vaikimisi)"
 msgid "Width"
 msgstr "Laius"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1119
+#: lib/phoenix_kit_og/web/assignments_live.ex:1147
 #, elixir-autogen, elixir-format
 msgid "Wire template slots"
 msgstr "Seo malli pesad"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1082
+#: lib/phoenix_kit_og/web/assignments_live.ex:1110
 #, elixir-autogen, elixir-format
 msgid "Wired variables resolve against the selected post; custom values pass through verbatim; unwired image slots get a stand-in."
 msgstr "Seotud muutujad lahendatakse valitud postituse põhjal; kohandatud väärtused kasutatakse muutmata kujul; sidumata pildipesad saavad kohatäite."
@@ -618,42 +618,42 @@ msgstr "nt example.com"
 msgid "e.g. https://example.com"
 msgstr "nt https://example.com"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:677
+#: lib/phoenix_kit_og/web/assignments_live.ex:692
 #, elixir-autogen, elixir-format
 msgid "page."
 msgstr "."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:768
+#: lib/phoenix_kit_og/web/assignments_live.ex:785
 #, elixir-autogen, elixir-format
 msgid "slots wired"
 msgstr "pesa seotud"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1181
+#: lib/phoenix_kit_og/web/assignments_live.ex:1209
 #, elixir-autogen, elixir-format
 msgid "— Not wired —"
 msgstr "— Sidumata —"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1048
+#: lib/phoenix_kit_og/web/assignments_live.ex:1076
 #, elixir-autogen, elixir-format
 msgid "— no posts in group —"
 msgstr "— grupis pole postitusi —"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1026
+#: lib/phoenix_kit_og/web/assignments_live.ex:1057
 #, elixir-autogen, elixir-format
 msgid "— none —"
 msgstr "— puudub —"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:902
+#: lib/phoenix_kit_og/web/assignments_live.ex:923
 #, elixir-autogen, elixir-format
 msgid "— pick a group —"
 msgstr "— vali grupp —"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1050
+#: lib/phoenix_kit_og/web/assignments_live.ex:1078
 #, elixir-autogen, elixir-format
 msgid "— pick a post —"
 msgstr "— vali postitus —"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:947
+#: lib/phoenix_kit_og/web/assignments_live.ex:968
 #, elixir-autogen, elixir-format
 msgid "— pick a template —"
 msgstr "— vali mall —"
@@ -943,7 +943,7 @@ msgstr "Määrangud"
 msgid "OpenGraph"
 msgstr "OpenGraph"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:884
+#: lib/phoenix_kit_og/web/assignments_live.ex:905
 #, elixir-autogen, elixir-format
 msgid "An assignment keeps the scope it was created for. To move it, remove it and assign the template again."
 msgstr "Määrang säilitab ulatuse, mille jaoks see loodi. Teisaldamiseks eemaldage see ja määrake mall uuesti."
@@ -953,12 +953,12 @@ msgstr "Määrang säilitab ulatuse, mille jaoks see loodi. Teisaldamiseks eemal
 msgid "Could not create a template."
 msgstr "Malli ei õnnestunud luua."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:397
+#: lib/phoenix_kit_og/web/assignments_live.ex:399
 #, elixir-autogen, elixir-format
 msgid "Could not save the assignment."
 msgstr "Määrangut ei õnnestunud salvestada."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1193
+#: lib/phoenix_kit_og/web/assignments_live.ex:1221
 #, elixir-autogen, elixir-format
 msgid "Custom (pick a media file)"
 msgstr "Kohandatud (valige meediafail)"
@@ -970,7 +970,7 @@ msgid_plural "Delete %{name}? %{count} assignments use this template and will be
 msgstr[0] "Kas kustutada %{name}? Seda malli kasutab %{count} määrang, mis eemaldatakse koos sellega."
 msgstr[1] "Kas kustutada %{name}? Seda malli kasutab %{count} määrangut, mis eemaldatakse koos sellega."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:931
+#: lib/phoenix_kit_og/web/assignments_live.ex:952
 #, elixir-autogen, elixir-format
 msgid "Edit the existing assignment"
 msgstr "Muuda olemasolevat määrangut"
@@ -981,22 +981,22 @@ msgstr "Muuda olemasolevat määrangut"
 msgid "Letters, digits and underscores only."
 msgstr "Ainult tähed, numbrid ja alakriipsud."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1261
+#: lib/phoenix_kit_og/web/assignments_live.ex:1289
 #, elixir-autogen, elixir-format
 msgid "Media file UUID"
 msgstr "Meediafaili UUID"
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:1285
+#: lib/phoenix_kit_og/web/assignments_live.ex:1313
 #, elixir-autogen, elixir-format
 msgid "Remote image URLs are not loaded, so this image would be left off the public card. Pick a media file instead."
 msgstr "Kaug-URL-ilt pilte ei laadita, seega jääks see pilt avalikult kaardilt välja. Valige selle asemel meediafail."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:919
+#: lib/phoenix_kit_og/web/assignments_live.ex:940
 #, elixir-autogen, elixir-format
 msgid "This scope already has an assignment (template “%{name}”). Saving here would replace it, so it is not allowed — edit the existing assignment instead."
 msgstr "Sellel ulatusel on juba määrang (mall „%{name}“). Siin salvestamine asendaks selle, seega pole see lubatud — muutke hoopis olemasolevat määrangut."
 
-#: lib/phoenix_kit_og/web/assignments_live.ex:402
+#: lib/phoenix_kit_og/web/assignments_live.ex:417
 #, elixir-autogen, elixir-format
 msgid "This scope already has an assignment. Edit that one instead."
 msgstr "Sellel ulatusel on juba määrang. Muutke hoopis seda."
