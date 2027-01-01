@@ -29,7 +29,7 @@ Add `phoenix_kit_og` to your `mix.exs` deps, alongside `phoenix_kit` itself:
 def deps do
   [
     {:phoenix_kit, ">= 3.15.0 and < 4.0.0"},
-    {:phoenix_kit_og, "~> 0.5"},
+    {:phoenix_kit_og, "~> 0.6"},
     # Optional: the precompiled SVG → PNG NIF (see below).
     {:resvg, "~> 0.5"}
   ]

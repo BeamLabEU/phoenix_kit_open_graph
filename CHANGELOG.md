@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.6.0 - 2027-01-01
+
+### Changed
+
+- **Core floor raised to 3.15.0** (`>= 3.15.0 and < 4.0.0`). Hosts on an older
+  core stay on 0.5.x. No migration.
+- **The migration version is read through core's
+  `PhoenixKit.Migrations.ModuleChain`** (#17). A database that cannot be read,
+  or a role without privileges on the tables, used to read as version 0 ("not
+  installed"), which `mix phoenix_kit.update` answers with an install
+  migration. An unreadable database now raises, and privileges no longer
+  matter. Installed sites read the same version as before.
+- The assignments page uses core's modal, empty state and selects (#17). The
+  dialog now also closes with Escape, and asks for a second try (Escape or a
+  click outside) when it holds unsaved changes, a picked media file included.
+  Cancel and Save stay in view while the form scrolls, and a refused save says
+  why beside them instead of in a page notice.
+
 ## 0.5.0 - 2026-12-06
 
 ### Changed
